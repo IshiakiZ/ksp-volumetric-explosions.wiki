@@ -62,5 +62,11 @@ whatever was changed (see the last point for why):
   system does with the processor's cores while it goes on, which takes a second or two to change. Earlier
   figures in this file and in `TODO.md` that put the grids at "about 5 frames a second" were measured the
   quick way and were too low.
+* **Engines' smoke and flames (0.4.0)**, where Rocket Smoke and Engine Flames are installed: a Kerbal X
+  (seven engines) left the pad at 39 frames a second with neither, 42 with the flames, 38 with the smoke
+  and 39 with both, and climbed at 45, 49, 43 and 46 (one flight each way, the game drawing as fast as
+  it could). At the end of the climb there were 8,000 particles in five patches of air; the game's own
+  thread spent 1.5 ms a frame on the mod. A flame's patch has a grid made thirty times a second; a trail
+  that is no longer being fed, four to sixteen.
 * Without the four visual mods none of this has been measured.
 * Lower `quality` if it is too heavy: it thins the particles and shortens the walk through the smoke.

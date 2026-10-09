@@ -14,6 +14,7 @@ The short version is on the repository's front page; these pages are the long on
 * [What decides how an explosion looks](What-decides-how-an-explosion-looks): what blew up, why, and where
 * [What the smoke does](What-the-smoke-does)
 * [Shock fronts, debris and burn marks](Shock-fronts-debris-and-burn-marks)
+* [Engines' smoke and flames](Engines-smoke-and-flames): how another mod says what is burning, and what the air does with it
 
 **How it works, and how well**
 

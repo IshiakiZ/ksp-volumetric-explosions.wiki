@@ -153,3 +153,28 @@ the zoom out to 1.5 km and back, the 22-tonne rocket destroyed part by part, a r
 ground at 758 m/s, and explosions beside a rocket in flight at 1.5 km and at 26 km (800 m/s), with the
 rocket itself destroyed at 31 km (904 m/s). Not again: the 51-tonne rocket, the zoom in to 14 m, the
 rocket launched past hanging smoke.
+
+**Version 0.4.0** (2026-10-09: engines' smoke and flames, the turned grid, the mirror put right). With the
+mod as it is now, on the development build and again on the release build, and the game's log clean of
+anything of the mod's each time:
+
+* An explosion: 4 tonnes of fuel and oxidiser beside the launch pad's water tower, watched from three
+  sides for ten seconds. It is as it was, and lies round the tower on the side it is on. Nothing else of the
+  list above was gone through again for 0.4.0: the changes to the air that an explosion uses are the mirror
+  (which way each patch's first axis points) and nothing else, but that one goes through everything.
+* Engines' smoke: the test rocket (a Swivel and two solid boosters) from the pad to 30 km, and a Kerbal X
+  (seven engines), by day; the test rocket by night; a solid booster under a heavy tank; all with the
+  ascent flown by the AI Bridge's own program. Looked at in stills from the chase camera, from the pad and
+  from half a kilometre and a kilometre off, and frame by frame (films of six seconds of the climb, as
+  the game ran them) for the head of the trail against the flame.
+* Engines' flames: a Mainsail held on a test stand on the pad, at 400 m, and at 12, 18, 26, 30 and 80 km;
+  a hydrogen engine, a solid booster, a small upper-stage engine and a four-nozzle cluster at 400 m; and
+  the flights above.
+* The test rocket blown up part by part seven seconds into its climb, its engines burning, through the
+  game's own explosion call: the fireball and its smoke in the rocket's own trail. (The first time, the
+  flames mod asked for the flame of an engine that was no longer there; mended, and tried again.)
+
+What that turned up is on [the page about engines](Engines-smoke-and-flames). **Not tested:** a landing
+under power, a plane, two rockets in the air at once, an engine still burning as its stage is cast off,
+other worlds than Kerbin, Linux, Windows.
+
