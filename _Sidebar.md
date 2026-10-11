@@ -4,6 +4,8 @@
 * [Settings](Settings)
 * [What decides the look](What-decides-how-an-explosion-looks)
 * [What the smoke does](What-the-smoke-does)
+* [Real crash smoke](Real-crash-smoke)
+* [Real fire](Real-fire)
 * [Shock fronts, debris, burn marks](Shock-fronts-debris-and-burn-marks)
 * [Engines' smoke and flames](Engines-smoke-and-flames)
 * [How it is drawn, and where](How-it-is-drawn)

@@ -3,7 +3,8 @@
 Copy `GameData/VolumetricExplosions` into your KSP `GameData` folder and start the game. To remove it,
 delete that folder.
 
-Made and tested on KSP 1.12.5 on a Mac. See [How it is drawn](How-it-is-drawn) before installing on Windows.
+Made and tested on KSP 1.12.5 on a Mac, and tried on Windows 11 (see [How it is drawn](How-it-is-drawn) for
+what was and was not tried there).
 
 **On a Mac, one more step if you downloaded the mod with a browser.** The mod has a small library of its
 own (`PluginData/vfxgrid.dylib`) that does its heaviest sums. macOS marks everything a browser downloads,

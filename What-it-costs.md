@@ -68,5 +68,20 @@ whatever was changed (see the last point for why):
   it could). At the end of the climb there were 8,000 particles in five patches of air; the game's own
   thread spent 1.5 ms a frame on the mod. A flame's patch has a grid made thirty times a second; a trail
   that is no longer being fed, four to sixteen.
+* **Patches in depth order (0.5.0)**: no difference that could be measured against the old way (51.7 ms a frame
+  against 53.4, a fire's smoke held still, in a development build that ran at 45 to 64 ms a frame whatever was
+  drawn). By what it does: two or three changes of picture a frame instead of one per patch (each about 0.15 ms
+  on this Mac), one more number written per pixel per patch, and one picture the size of the screen cleared and
+  read while a ship's flame is in view. Memory: the shared half-size picture holds as many slots as there are
+  patches in view (one, two, four, eight or sixteen; 640 by 360 each at 1280 by 720, 10 bytes a pixel), let go
+  five seconds after it is no longer needed.
+* **Wakes (0.5.0)**: too little to measure. A ball half a metre in radius sent through the middle of a small blast's
+  cloud every two and a third seconds, the three wake settings off and on in turn, five seconds each, three times
+  (2026-10-10, the frame limit off): 34.0 ms a frame off against 35.0 on, within what the game's own frame time
+  wandered by between rounds of the same setting (33.3 to 35.4); the mod's own work on the game's thread (0.35
+  to 0.81 ms), on its other threads (0.36 to 0.55 ms) and for each grid (9.8 to 11.1 ms) the same either way.
+  Splitting is held to 150 puffs a frame and to once for each puff (split again while still in the way, the same
+  ball took the patch from 4,500 puffs to 27,000 in fifteen seconds), a patch keeps at most eight wakes, and the
+  shader looks at them only inside a box round them all.
 * Without the four visual mods none of this has been measured.
 * Lower `quality` if it is too heavy: it thins the particles and shortens the walk through the smoke.

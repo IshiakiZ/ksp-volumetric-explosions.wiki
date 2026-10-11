@@ -2,14 +2,58 @@
 
 * It rises as a bubble of hot gas that rolls over itself (which is what makes a mushroom), draws a stem
   up after it, slows, and then drifts.
+* **A fuel fireball turns to smoke from the outside in** (0.5.0). For its first second or so it is luminous
+  all through (its soot is glowing: that is what makes the flame yellow); then the soot goes dark where the
+  burning stops, which is where cold air gets in: round the outside, soonest on the rising cap and in a few
+  broad patches, so that a dark skin closes round the fire with the flame showing through it, and the
+  luminous core shrinks until the whole is a black cloud. Until 0.5.0 each bit of the fire cooled at a
+  pace of its own, and a tenth of the smoky bits were dark from the first frame: the fireball came up
+  spotted with black balls. Each bit's soot is spread wider now too, so that neighbours run together into
+  sheets. See [Real crash smoke](Real-crash-smoke).
+* **What burns on after a crash sends up plumes** (0.5.0): a burning piece of wreckage, a chunk thrown by a
+  blast burning where it landed, each sends its smoke up as hot gas that comes into view as it cools,
+  narrow where it leaves the fire and widening as it climbs (by about an eighth of the height it has
+  risen), leaning on the wind. Until 0.5.0 such smoke was laid as an engine's is, thrown out at twenty
+  metres a second in a puff every half second, and hung over the wreck as dark balls. A wreck scraping
+  along throws up dust behind it, cold and low, mostly the ground's own colour; a tank split open sprays a
+  low mist that thins away within a second or two, instead of the row of white balls it left before.
+* **Things that go through smoke leave a wake** (0.5.0; settings `predict`, `wakes`, `vortices`). The way
+  each craft, kerbal or piece of wreckage in or near the smoke is going is looked ahead along for half a
+  second, and the puffs it will pass through (across a winged craft's whole span) are split into smaller
+  ones before it gets there, once each (the smoke in them kept), so that it pushes aside finer smoke.
+  Behind it a tunnel as wide as it is, drawn at the pixel whatever the grid, is clear at first and fills
+  in from its ragged walls over a second or two, widening as it does, the smoke round it churned by eddies
+  about as wide as the tunnel that come up within a quarter of a second and die away over several. The air
+  in its wake is dragged after it (a fifth of its speed close behind it, dying away within a second or
+  so), and the wake runs on a third of a second's going out of the cloud, so smoke it has gone through is
+  drawn out of the cloud after it in a wisp; and the air left turning there winds the smoke round: behind
+  a blunt thing in eddies turning one way and then the other every two and a half widths (a vortex street,
+  shed at about a fifth of the speed over the width); behind a craft's wings in two tubes turning against
+  each other at the tips, as strong as the lift the wings carry (circulation = lift / (air density x speed
+  x span)). Each tube turns the air round it as a vortex does, out to beyond the other tube, so between the
+  two the air goes down and outside them it goes up: the pair sinks, carrying the smoke between them and
+  the craft's own wake down with it (the trench a craft leaves in a cloud it flies through), and round each
+  tube the smoke is drawn out into a spiral about a clear core. The tubes fade to half their strength in
+  about three seconds. A rocket in the trail its own engines are laying turns and drags that smoke but
+  clears no tunnel in it (its exhaust fills its way).
 * A fire left on the ground breathes. With each breath a bubble of hot gas goes up from it, turning over
   as it climbs and drawing the air in behind it; one after another these carry the smoke up as a column,
   roll it into billows on the way, and pull nearby smoke in towards the fire.
-* It leans and drifts on a wind, when there is one. The game has none, so one is made up for each place
-  and half hour: from a light air to a fresh breeze, held back near the ground and stronger with height
-  (which leans a column over more the higher it gets), coming in gusts that travel downwind, and swinging
-  from side to side. About one time in three the air is still instead, and smoke goes straight up and
-  hangs where it is. It moves the smoke only, never your craft.
+* It leans and drifts on a wind, when there is one, and mostly there is none. The game has no wind, so
+  one is made up for each place and half hour (setting `breeze`): nine times in ten the air is still, and
+  smoke goes straight up on its own heat and hangs where it is; otherwise it is most often a light air or a
+  light breeze (half a metre to two and a half a second, ten metres up), now and then up to a moderate
+  breeze, and about one time in five hundred a strong wind (six to ten). The ground holds it back: it goes
+  as the logarithm of the height over how rough the ground is, so over grass smoke two metres up goes with
+  seven tenths of the ten-metre wind, smoke lying on the ground with a third or less, and at night, when the
+  air near the ground settles into layers, with less still (half of it at a metre); higher up it gains,
+  which leans a column over more the higher it gets. With Natural Weather installed the weather's own wind
+  is taken instead, at each height as the weather has it (it holds the wind back near the ground in its own
+  way, and is still or nearly so at two metres more than half the time), so smoke drifts as the weather
+  says: calm at night, a sea breeze by day, a gust front under a storm. It comes in gusts in proportion to it (none in still air)
+  that travel downwind, and swings from side to side. A blast's own heat and spread are far stronger than a
+  light wind for its first seconds: its column stands nearly upright and leans only higher up. It moves the
+  smoke only, never your craft.
 * It is stirred by eddies of three sizes, which are carried along by that wind as real ones are, so smoke
   drifting with the wind is wound up by the eddy it is in. It spreads by mixing with the air around it and
   thins as it spreads, so it lingers for a minute or so and fades by getting thinner.

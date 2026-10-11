@@ -1,6 +1,8 @@
 # Limits
 
-* On Windows' default Direct3D the smoke is sprites, not a volume, and burn marks are flat (see [How it is drawn](How-it-is-drawn)).
+* On Windows' Direct3D the smoke is drawn by shaders compiled for it (`PluginData/shaders-windows.bundle`); a copy of
+  the mod without that file draws sprites there, not a volume, and flat burn marks. Windows has been tried by day
+  and by night, on Kerbin, the Mun, Duna, Eve, Laythe and in orbit (see [What was tested](What-was-tested)).
 * The grid has 64 cells each way, stretched over the cloud, so its cells grow with the cloud. How smooth
   the smoke is comes from the particles and the billows from the shader, so the smoke does not coarsen
   with it; but a small fire at the foot of a very large cloud is drawn coarsely.
@@ -42,6 +44,21 @@
   bank goes on level. Only cooled smoke, dust and cold vapour run downhill, and slowly.
 * Water gets spray and mist, not ripples or foam.
 * Pieces of wreckage pass through things, and smoke takes a frame or two to notice an obstacle.
+* Patches of smoke are put in order by where each one's smoke lies along a line of sight, on the whole: two
+  patches whose smoke is truly mixed along the same line are mixed as two smokes in one stretch of air, not
+  stepped through together. Other see-through things (another mod's flames, the game's particles, this mod's
+  sparks) take their turn with all the smoke at once, by the distance of the nearest patch. OpenGL only, as the
+  volume is: where the shader cannot be had the patches are laid over one another as before 0.5.0.
+* A wake is kept as a few straight lengths for each thing (it bends where the thing turned by more than eight
+  degrees); at most eight in a patch. Pieces of wreckage leave one only as far as the mod that makes them says
+  they are moving (Fragmentation tells of the biggest eight). In thick dark smoke a tunnel is seen only end on:
+  from the side a plane through a black column shows little but the tail it drags out after it. The puffs move
+  with the air the wakes turn, but a wing tip's vortex is finer than they are: the smoke rolled up round it is
+  drawn (a spiral round a clear core, wound in the shader), not worked out. A puff is split ahead of something
+  coming only once, so a second pass through the same smoke soon after finds it no finer.
+* A fuel fire on the ground burns for 3 to 30 s, far shorter than a real pool of spilled fuel would, and for its first
+  seconds it is mostly hidden by the blast's own smoke still low around it. A fire's flames are drawn from the flame its
+  particles carry, which is coarser than real flames; the tongues and folds are the shader's.
 * Smoke casts no shadow on the ground and receives none from buildings.
 * A burn mark is also thrown onto anything standing in it that faces the same way as the ground (the
   foot of a landing leg, say).

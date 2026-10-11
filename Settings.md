@@ -14,7 +14,8 @@ config is worked out again and every part's drag measured again. The game does n
 | `max_particles` | `30000` | most particles alive in the scene at once |
 | `size` | `1.0` | how big explosions are, 0.3 to 3 |
 | `smoke` | `1.0` | how long smoke hangs in the air, 0 (none) to 4 |
-| `wind` | `1.0` | strength of the made-up wind when there is one (about two times in three), 0 (always still air) to 4 |
+| `breeze` | `as it comes` | when there is a wind for smoke to drift on: `still` (never, whatever the weather), `as it comes` (still nine times in ten, mostly a light air otherwise, a strong wind about one time in five hundred; or the weather mod's wind where there is one), `always some` (never still, the rest as above) |
+| `wind` | `1.0` | how strong that wind is, made up or the weather's: 0 (always still air) to 4 |
 | `detail` | `0.6` | how deeply the billows are cut into the edge of the smoke, 0 (smooth) to 1 |
 | `thick` | `1.6` | how thick the smoke is, 0.3 (thin) to 4 |
 | `volume` | `true` | `false` draws soft sprites even where the volume would work |
@@ -27,7 +28,11 @@ config is worked out again and every part's drag measured again. The game does n
 | `shake` | `true` | `false`: a shock front reaching the camera leaves the camera alone |
 | `sound_travels` | `true` | the bang is heard when its sound gets to the camera (a second for every 340 metres at sea level on Kerbin), as the shock front does. `false`: on the instant, as the game has it |
 | `scorch` | `true` | burn marks |
+| `shadows` | `true` | smoke throws its shadow on what is under it, in sunlight (0.5.0; OpenGL only, as the volume is) |
 | `push` | `true` | ships and engine exhaust push smoke about |
+| `predict` | `true` | (0.5.0) the way each thing moving through smoke is about to go is looked ahead along for half a second, and the smoke in its way split into smaller puffs before it gets there, so that it pushes aside finer smoke |
+| `wakes` | `true` | (0.5.0) what goes through smoke leaves a tunnel in it, drawn at the pixel, sharp at first and filling in again (OpenGL only, as the volume is) |
+| `vortices` | `true` | (0.5.0) the air behind what goes through smoke is left turning and carries the smoke round: eddies turning one way and the other behind blunt things, two sinking tubes behind wings |
 | `collide` | `true` | smoke does not pass through the ground, buildings or ships |
 | `threads` | `0` | worker threads to use, for moving the particles and (without the library) for making the grid; 0 picks by itself |
 | `native` | `true` | make the grids with the mod's library where there is one; `false` always uses the slower C# (the picture is the same) |

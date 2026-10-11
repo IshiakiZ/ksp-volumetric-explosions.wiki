@@ -178,3 +178,258 @@ What that turned up is on [the page about engines](Engines-smoke-and-flames). **
 under power, a plane, two rockets in the air at once, an engine still burning as its stage is cast off,
 other worlds than Kerbin, Linux, Windows.
 
+
+**Version 0.5.0** (2026-10-09, the same afternoon: young smoke that rides with the ship, and the pads' flame
+trenches). On the development build, with Rocket Smoke 0.2.0 and Engine Flames 0.2.0, each looked at in
+films of the game as it really ran (live, 20 to 30 pictures a second):
+
+* The test rocket held down on the pad at full thrust for nine seconds, seen across the pad from the east:
+  the smoke comes out of both of the trench's ends and rolls out north and south; the deck stays clear.
+* The test rocket from the pad to 34 km by day, from close behind and below (films of ten seconds of the
+  climb, sixteen frames in a row looked at side by side for the head of the column against the flame),
+  and the same with the billows switched off (which showed that a first try's string of beads under the
+  flame was the puffs themselves, now close enough together to make one column). Over 30 km there is no
+  smoke, as there should not be.
+* A solid booster under a heavy tank, from the pad; the test rocket at night (the trench's ends glow, and
+  the clouds out of them are lit from inside).
+* The test rocket with Engine Flames switched off (the game's and Waterfall's flames, Rocket Smoke's smoke).
+* What it costs: the test rocket launched twice with the young smoke and twice the old way (the switch
+  `TestYoung`), the frame limit off: 44, 47 and 52 frames a second on the pad, at 6 to 10 s and at 12 to 16 s
+  into the climb, against 45, 45 and 51.
+
+* Later the same afternoon, the lamps and the shadows: the night launch again with the scene's lamps on the
+  smoke (set beside the same launch without them: the foot of the column is lit, no longer black); the
+  trench clouds of the held test rocket seen from 140 m up in the late afternoon sun, and a launch seen from
+  above, for the smoke's shadows (they fall away from the sun, as dark as the game's own shadows round them,
+  and the smoke is not darkened by them). Every shader was compiled with `glcheck` before it went in (the
+  first packing of the lamps was drawn solid pink for a minute: the reason for `glcheck`).
+* Young smoke raising dust off bare ground: a lander fired held on a mountainside on Kerbin and on Duna's
+  ground at night. Neither showed it (the landers lay on their sides, their jets along the ground, and Duna was
+  dark): **not seen working yet**.
+
+**Version 0.5.0, the evening** (2026-10-09: the patches put on the screen in depth order, a fireball's smoke, the
+smoke of a burning wreck, wakes). On the development build, frame by frame (frame-locked films at 30 and 60 pictures
+a second), each comparison in a scene loaded afresh or, for the depth order, the very same moment drawn both ways:
+
+* **Depth order.** A crash like the one in the user's film (the test rocket thrown at the ground at 110 m/s, 35
+  degrees down, beside the assembly building), its smoke held still four seconds in (`TestFreeze 3`) and drawn in
+  turn the old way (`TestLayers 1`: the patches laid over one another in the order the game sorts them; and `2`:
+  each patch put on the screen by its own box, as before), the new way, and with each patch in a colour of its own
+  (`3`, sorted; `4`, the old order). In the old order a second patch's puffs, lying behind the main cloud, showed
+  over it as specks; in depth order they are hidden. In that crash they were dark smoke on dark smoke and hard to
+  see in true colours; the case of the user's film (pale puffs over black) is the same fault. The test rocket's
+  engines lit behind the black cloud of a 4-tonne blast between it and the camera, the smoke held still: in the old
+  order the ship's patch (its flame and young smoke) was drawn over the cloud in front of it; in depth order it is
+  hidden. The game's log had no error; nothing was drawn pink.
+
+![The test rocket's engines lit behind the black cloud of a blast between it and the camera, the smoke held still. Left: the patches laid over one another as before 0.5.0: the ship's patch, its flame and young smoke, drawn over the cloud in front of it. Right: in depth order](img/explosions-depth-order.jpg)
+
+* **What depth order costs**: nothing that could be measured. A 4-tonne fire beside the pad, its smoke held still,
+  the frame limit off, the new way and the old switched every five seconds, three times each: 51.7 ms a frame against
+  53.4 (the game ran at 45 to 64 ms a frame that evening whatever was drawn, with every helper's mods in the
+  development build, so a difference under a few milliseconds would not show). By what it does it should cost a
+  little less than before with several patches (two or three changes of picture a frame instead of one per patch)
+  and a little more with a ship's patch (one picture the size of the screen cleared and read).
+* **A fireball's smoke.** A 4-tonne blast of fuel and oxidiser beside the pad by midday, the old way (`TestSoot 1`)
+  and the new, each in a scene loaded afresh, filmed from 150 m, five times as the causes were found one by one: the
+  old fireball was spotted all over with dark balls from a quarter of a second on. They were three things: the soot of
+  the fireball's own outermost bits (dark within a quarter of a second, each a dense ball two metres across with
+  flame between it and the next), the trails of the burning pieces the blast throws out (black within a fifth of a
+  second, while still inside the fire), and the dust the blast raises off the ground (some 900 dense dark balls thrown
+  out in a third of a second, those thrown up passing in front of the fire). Each is now as described under [What the
+  smoke does](What-the-smoke-does) and [Real crash smoke](Real-crash-smoke). The new fireball stays luminous
+  through its first second, its dark gathering softly at its edges and its foot, a few separate puffs left at its top
+  edge in the first second.
+
+![A 4-tonne blast of fuel and oxidiser, 0.6, 1.0 and 1.6 s after it went off, each in a scene loaded afresh and seen from 150 m. Above: as before 0.5.0. Below: as it is now](img/explosions-fireball-soot.jpg)
+
+* **A crash's smoke.** The "side" shot of the user's film (the test rocket thrown along the runway at 80 m/s, 5
+  degrees down), twice with the new smoke, set beside the film's own frames at the same moments: the dark balls that
+  sat along the runway (burning pieces' smoke) are gone, and the cloud is one mass with a soft trailing wisp. In the
+  first of the two a tank split open as the wreck slid and left a row of round white balls behind it (its spray,
+  thrown out as an engine's smoke): changed to a low mist that thins away, and not seen since (the second crash had
+  no such leak).
+* **Wakes.** The AI Trainer thrown level along the runway at 100 m/s through the cloud of a 2-tonne blast 150 m
+  ahead, the wakes on and off, from the side, from behind, and with the wakes shown in colour (`TestView 17`: red
+  where a tunnel has cleared the smoke, green where the turning air winds it): each pass split 135 to 226 puffs, and
+  the patch kept a wake for the craft (1.7 to 1.8 m wide, its air turning at 25 m/s at the edge) and one for each wing
+  tip (0.5 m wide, 3 to 17 m/s by the lift), and the colours lay where the plane had flown. But in four passes the
+  plane, having no thrust, sank to the foot of the cloud or under it, and a tunnel through the dense foot of a black
+  cloud cannot be seen from the side; from behind the camera was too far off and not in line. **A picture that shows
+  the tunnel and the swirl plainly has not been made yet.** Nor has the rocket climbing through a cloud: in two tries
+  the wind carried the cloud off the pad before the rocket rose (the next try is set up with the air held still,
+  `TestWindSpeed 0`, and thinner smoke).
+
+**Version 0.5.0, the night** (2026-10-10: the wakes shown, the patches put on the screen with no order, the kinds of
+source). On the development build, frame-locked films at 30 pictures a second, every run in a scene loaded afresh:
+
+* **Wakes.** The AI Trainer, its engine lit and the cruise autopilot holding it level at 130 m/s (and at 70), through
+  the upper part of the cloud of a 900 kg blast set off 30 m over the runway 300 m ahead seven seconds before (the
+  cloud's middle found with the development call `Cloud`, the craft aimed six tenths of the cloud's spread above it),
+  in still air (`TestWindSpeed 0`) and with the smoke at `thick` 0.6; the three wake settings on, and in a scene of its
+  own off; filmed following it 26 m behind, from a camera on its way 60 m short of the cloud, and from the side 60 m
+  off. Following it the wakes make the plainest difference: with them the craft is seen through its own tunnel as it
+  goes through the cloud, and once the camera is in the smoke the runway shows down the tunnel ahead; without them
+  the craft is lost in the cloud. From behind, the first films showed the tunnel as a clear disc, and four seconds on
+  the billows round it wound into rings like a record's: that winding is now held to a fifth of a turn, and the wake
+  churned instead. With that, and with the wake carried down by the wings' downwash, the tunnel from behind is a
+  smaller, ragged, lighter patch drifting down (without the wakes the craft's own push and jet leave a fainter mark of
+  their own). From the side, in that black column 25 m across, the tunnel cannot be seen; a wisp dragged out after
+  the craft can. The wing tips' spirals were faint in every film. The patch kept a wake for the craft (1.8 m wide,
+  its air turning at 17 to 30 m/s) and one for each tip (0.5 m wide, 20 to 27 m/s by the lift).
+
+![The AI Trainer at 130 m/s through the upper part of a blast's black cloud, each side in a scene of its own: left without the wakes, right with them. Top: followed from 26 m behind, 0.07 s after it reached the cloud's middle. Middle: 0.2 s after, the camera itself in the smoke. Bottom: from a camera on its way 60 m short of the cloud, 0.8 s after it passed the middle, the middle of the picture enlarged twice](img/explosions-wakes.jpg)
+
+* **A small piece.** `TestMover`'s ball, half a metre in radius, at 60 m/s through the middle of a 500 kg blast's
+  cloud beside the pad, again and again, seen from the side 42 m off and down its way 45 m off: no tunnel could be
+  seen either way (a hole a metre wide in twenty metres of black smoke); it split 158 puffs in its first passes. (In
+  the first films it went through the middle of the patch's box, above the cloud; it now goes through the cloud's own
+  middle, and there it showed the splitting running away: a puff split again and again while still in the way, the
+  patch went from 4,500 puffs to 27,000 in fifteen seconds. A puff is now split once.)
+* **The pale spots inside the black cloud as the test rocket climbs through it**, held still (`TestFreeze 3`) and
+  looked at with each patch in a colour of its own and with the depth view (`TestLayers 6`): they are the rocket's
+  own white smoke, lying nearer than the black smoke's own depth there (about 3 m nearer at the brightest spot, each
+  spread over 3 to 4 m along the line of sight), near the top of the cloud, where the black in front of it is thin
+  and the rocket's jet has blown the black smoke aside as it climbed. The same moment laid the old way (in depth
+  order, mixed where close) and the new (no order) shows them alike: it is what is there, not the putting together. The test rocket lit behind a blast's fire, held still,
+  is hidden as it was in depth order (and shows through in the old order and the old way, as before).
+* **What the wakes cost**: too little to measure (see [What it costs](What-it-costs)).
+
+**Version 0.5.0, the wind** (2026-10-10: the made-up wind still nine times in ten, the wind near the ground held back by
+it, the weather's own wind at each height). On the development build, frame-locked at 12 pictures a second for 40 s,
+each in a scene loaded afresh:
+
+* **A 2-tonne fuel blast beside the pad** in still air, in a light wind (1.5 m/s at 10 m, `TestWindSpeed`) and in a
+  rare strong one (8 m/s), seen from 170 m. In still air the cloud goes straight up as a column and stands there; in the
+  light wind its column stands nearly upright for its first fifteen seconds (its own rise is far stronger) and leans
+  over only higher up later, drifting off at about a metre a second; in the strong wind it is bent over at once, its
+  fire on the ground leaning with it, its smoke streaming low downwind, and it is gone from sight within half a minute.
+  No puffs were flung about by gusts in any of them.
+* **The test rocket launched** in the same three: its trail stands straight in still air, its pad cloud drifts a
+  little in the light wind, and in the strong one the trail is bent over and the pad cloud streams away.
+* **The weather's wind at the pad** (Natural Weather 0.2, as `Sources.Wind` gives it, every quarter hour for six hours,
+  development call `WindDay`): 0.4 to 1.8 m/s at 10 m, 0.3 to 1.4 at 2 m, 0.4 to 2.0 at 20 m, gusts of 0.3 to 0.6:
+  light air all day, in which smoke drifts gently. Not too strong near the ground (the weather mod's own run of eight
+  days at the pad found the air at 2 m still more than half the time).
+
+![A 2-tonne fuel blast beside the pad, 5, 15 and 35 s after it went off, each row in a scene of its own: in still air (top), in a light wind of 1.5 m/s at 10 m (middle) and in a rare strong one of 8 m/s (bottom), blowing to the right](img/explosions-wind.jpg)
+
+**Version 0.5.0, the fire** (2026-10-10: flames instead of a glow, fires standing on the ground and on ships). On the
+development build, frame-locked at 30 pictures a second, each old-against-new pair as two scenes loaded afresh, the old
+fire drawn with `TestFire 1`:
+
+* **A 1-tonne fuel blast and the fire it leaves**, on open grass south of the pad and on the pad, in still air, from 70 m
+  and from 35 to 40 m, over 16 s. The old fireball was a soft luminous glow, and once it had burnt out the smoke went on
+  glowing orange all through for seconds (the "warm orange glow"). The new one is as luminous in its first second, with a
+  white-hot core; by its second second it is a mass of orange flames with sharp-edged folds and dark creases between
+  them; once it has burnt out the smoke no longer glows, and the fire it leaves burns on the ground as a small bright fire
+  with tongues, its foot on the ground and its smoke above it. A first cut, which tore all but the thickest flame into
+  tongues, made the young fireball smoke with a few bright patches in it: retuned so that most of the flame burns whole.
+  The fire left on the ground is often hidden by the blast's own smoke, still low around it for its first ten seconds.
+* **A fire on a ship.** The test rocket on the pad with a fire 0.6 m wide on its hull (`TestBurn`): told as an engine's
+  jet (as Fragmentation's burning wreck is now) it is a torch standing off the hull with a big cloud of black smoke; told as
+  something burning (`ExhaustKind.Burning`), flames on the hull where it burns, with a plume rising from them. A first
+  cut gave too little flame, mostly smoke: three times the flame now.
+* **The foot of a fire on the ground**, the grids made by the C# so as to set the old way (`TestFoot 1`) against the new in
+  one scene: in the two tries the fire lay behind the pad's raised edge, or had burnt out, by the time the camera came to it;
+  the new fire is seen with its foot on the ground in the films above, but **the same moment drawn both ways has not been
+  shown yet**.
+
+![A 1-tonne fuel blast on open grass, each picture in a scene of its own: left the fire as before, right as it is now. From 70 m, 1.2 s and 2.2 s after it went off; from 35 m at 2.2 s and at 14 s, when only the fire it left on the ground burns. Bottom: a fire 0.6 m wide on the test rocket's hull, told as an engine's jet (left) and as something burning (right)](img/explosions-fire.jpg)
+
+**Not tested** for the night's work: the final wake (its sink matched to the downwash) from the side (filmed before the
+churn, the spirals and the sink) and following (filmed with the sink at half its rate), at 70 m/s with it, the wakes
+behind Fragmentation's pieces in a
+real crash, kerbals on foot in smoke, the new putting together with more than three patches over one another and from
+the far camera, and the kinds of source as Fragmentation will give them (nothing gives `kind` yet).
+
+**Not tested** for the evening's work: the depth order with `half = false` (the slots are then the screen's size),
+with more than four patches in view at once (more than one row of slots), at night, from the far camera (beyond
+400 m: the depths are kept in sixty-fourths there), and on the release build; the wakes' cost; the predicting and
+splitting with Fragmentation's pieces (it feeds only pieces wider than 0.6 m, at most eight); kerbals on foot in
+smoke. As for the rest of 0.5.0:
+
+**Not tested** for 0.5.0: anything of the list above that is not about engines (explosions are untouched
+but for drawing a ship's patch after the others), the release build, a landing under power, a plane, an
+engine still burning as its stage is cast off, two rockets on the pad at once, the Making History launch
+sites' pads (found, each with its grate and two ends, but not launched from), other worlds, Linux, Windows.
+
+**On Windows** (2026-10-09, version 0.5.0 as it stood that evening, release build; Windows 11, KSP 1.12.5 from
+Steam on its own Direct3D 11, an NVIDIA GeForce RTX 4080 SUPER, 1280 x 720 windowed; a copy of the game with
+no other mods but Keystone, Smooth Portraits, Kerbal Skins, Warm Start and the AI Bridge; a new sandbox save). The shaders were compiled for Direct3D
+with Windows' own compiler (`tools/unityshaders/windows.py`) and the library with Microsoft's C compiler.
+
+* The log: `smoke is drawn as a volume (by the shaders built for Direct3D11, from shaders-windows.bundle)`, no
+  shader reported unsupported, and at the first explosion `grids are made by vfxgrid.dll`.
+* A Kerbal X flown up 600 to 900 m, its engines cut, and let fall by the pad, twice, with pictures every half
+  second and, the second time, the game paused at each of the first instants: fire and smoke drawn as a volume,
+  the right way up (on Direct3D the rows of the screen run the other way from those of the game's pictures,
+  which the shaders allow for), stopping at the ground and at the pad, lit by the sun and the fire, at half size
+  and enlarged with the outlines of what stands in it clean; burn marks lying on the grass and the concrete
+  alike; the ground ring of the shock front bending the road under it, with nothing of the picture turned
+  over or out of place, and the white ring the mod falls back to never seen.
+* The library against the C# (`NativeCheck` in the development build, three grids of a fire set off beside
+  the pad, 2,434 to 4,146 particles): the smoke, the flame and the smoke towards the sun differ by at most 1
+  in 65,535, in at most 1,159 of the 262,144 cells; the sky's light, the heat, the smoke round about, which
+  way it goes and whose turn it is by at most 1 in 255 in a few cells; where the smoke "was" by 2 to 4 mm
+  (the last place); the clear air and the fastest smoke not at all. The library took 12 ms a grid, the C# on
+  one thread 49 to 59.
+
+**On Windows again** (2026-10-10, the same computer; the mod with the patches put together without an order
+and the wakes, as merged that night; with every other mod of this family installed but Natural Weather):
+
+* Engines' flames and smoke: Kerbal X's lift-off and climb, its flames drawn into the volume by Engine Flames
+  ("1 flame is burning" on its page), widening into a soft plume in thin air, and its trail as smoke by Rocket
+  Smoke.
+* Two fires set off about 45 m apart by the pad (development build): their smoke mingled where the clouds meet, with
+  no seam and no edge where one comes in front of the other, the fire at their feet and burn marks round each,
+  the right way up.
+* The library against the C# on that code (`NativeCheck`, 17,650 particles): the smoke, the flame and the smoke
+  towards the sun at most 1 in 65,535 apart, in at most 252 of the 262,144 cells; the rest at most 1 in 255;
+  where the smoke was 0.0156 m. The library took 21 ms a grid, the C# on one thread 108.
+* The game started with `-force-glcore` (OpenGL 4.5 on the NVIDIA driver, 610.74): the log said `smoke is drawn
+  as a volume`, and a fire by the pad drew as a volume, lit by the low sun, the right way up. But from the first
+  explosion on, the game's log took the line `OpenGL Error: Invalid texture unit!` once a frame for each patch of
+  smoke (about 170 a second with one, at 170 frames a second), and stopped when the smoke was gone. Found later
+  that day, with shaders packed the same way to probe it: NVIDIA's driver numbers a program's uniforms in the
+  order of their names, and Unity cannot give a texture unit to a texture whose uniform comes 32nd or later,
+  which is then read from unit 0. In the volume `_Volume` comes after the 76 `_Vol...` values; it is on unit 0
+  anyway, so the picture was right, but Natural Weather's clouds, with five maps sorted so late, drew nothing
+  at all. `tools/shaderpack/make_bundle.py` now gives each texture's uniform its own location where the driver
+  takes one (OpenGL 4.3's explicit uniform locations; the Mac's OpenGL 4.1 reads the shader as before), and every
+  OpenGL bundle was packed again: with smoke and clouds about, no such line since, and the clouds drawn.
+
+**On Windows, the same day** (development build, every mod of this family installed, with HarmonyKSP, TUFX and
+what TUFX needs):
+
+* The library Zig 0.17.0 makes for Windows (`OTHERS=1`, as the Mac would make it; 114,688 bytes, with Windows' own
+  C runtime where Microsoft's compiler's has its own built in) in place of the one built on Windows: `grids are
+  made by` it, and `NativeCheck` (12,866 particles) the same as the C# to the last place: the smoke, the flame
+  and the smoke towards the sun at most 1 in 65,535 apart, the rest at most 1 in 255; 15.8 ms a grid against
+  106.6 for the C# on one thread.
+* Frames a second with the game's cap lifted, camera 90 m off: 165 with no smoke; 141 while a 4-tonne fuel fire
+  (power 0.6) burned in view and 13 s on; 149 once it was smoke, 50 s on.
+* At night (the sun 23 degrees down): the fireball lit the water tower beside it, and the smoke after it was
+  lit grey by the pad's floodlights, their beams through it.
+
+Later that afternoon (development build, the same mods), each explosion `dev_explode` power 0.5, "fuel=1800
+oxidizer=2200 cause=crash speed=60", 45 m east and 35 m north of the craft, the sun 35 degrees up:
+
+* **The smoke's shadow by itself**: Kerbal X on the pad, the same cloud with `Shadows` off and on: with it, a broad
+  shadow on the grass beside the cloud, away from the sun; without it, none.
+* **The Mun**: "air 0.000 (vacuum)", no smoke. Slowed tenfold, the fire was a bright ball flying apart, as in the
+  Mac's picture; then a grey shell of dust, a ring of it settling, and a burn mark. 596 particles.
+* **Duna**: fire inside red dust, then a wide, thin grey-pink cloud and its shadow. Fuel alone ("fuel=1800"): no fire,
+  only a cold white cloud, gone 17 s on.
+* **Eve**: at 2.2 km up a hill the craft stood inside Natural Weather's low deck (stratus from 1.5 to 3.5 km), so the
+  pictures were all cloud; at 4.0 km, above it: a tight fireball, a column of smoke and a fire burning on; fuel alone,
+  a small white puff.
+* **Laythe** (on dry land): a fireball and its smoke, the sea behind.
+* **In orbit** (100 km over Kerbin, "space, nothing below"): slowed, a bright ball that swells and thins; gone 6 s on.
+* 83 to 115 frames a second through these (the game's cap not lifted).
+* The game's log on Windows had fifteen lines of "Fallback handler could not load library" for `libSystem.dylib` and
+  `libdl.so.2` at every start, just before "grids are made by vfxgrid.dll": the game's Mono looked for the libraries of
+  the Mac's and Linux's calls as it compiled the methods that held all three systems' calls. Each system's calls are now
+  in methods of their own: on the release build, none of those lines.
+
+Not tested on Windows: other graphics cards.
