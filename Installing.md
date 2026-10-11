@@ -1,6 +1,6 @@
 # Installing
 
-Copy `GameData/VolumetricExplosions` into your KSP `GameData` folder and start the game. To remove it,
+Copy the `VolumetricExplosions` folder from the download into your KSP `GameData` folder and start the game. To remove it,
 delete that folder.
 
 Made and tested on KSP 1.12.5 on a Mac, and tried on Windows 11 (see [How it is drawn](How-it-is-drawn) for
