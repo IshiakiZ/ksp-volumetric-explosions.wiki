@@ -5,6 +5,7 @@ The short version is on the repository's front page; these pages are the long on
 
 **Using it**
 
+* [The long description](The-long-description): everything the front page said before it was cut short, and what was tried on each system
 * [Installing](Installing), and the one extra step on a Mac
 * [Settings](Settings)
 * [Limits](Limits)

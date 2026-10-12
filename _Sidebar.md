@@ -1,5 +1,6 @@
 **[Volumetric Explosions](Home)**
 
+* [The long description](The-long-description)
 * [Installing](Installing)
 * [Settings](Settings)
 * [What decides the look](What-decides-how-an-explosion-looks)
