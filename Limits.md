@@ -52,13 +52,36 @@
 * A wake is kept as a few straight lengths for each thing (it bends where the thing turned by more than eight
   degrees); at most eight in a patch. Pieces of wreckage leave one only as far as the mod that makes them says
   they are moving (Fragmentation tells of the biggest eight). In thick dark smoke a tunnel is seen only end on:
-  from the side a plane through a black column shows little but the tail it drags out after it. The puffs move
+  from the side a plane through a black column shows little but the tail it drags out after it. A small piece's
+  tunnel is not seen at all (a ball a metre across through a 500 kg blast's cloud, from the side and down its way),
+  and that is how it would be: from the side a hole a metre wide is a twentieth of the smoke along a line of sight
+  through twenty metres of it, which changes what is seen by a few parts in a hundred; and down its way the tunnel
+  is clean only for its first quarter of a second, after which the eddies in it have brought a part of the smoke
+  back in patches, and a fifth of twenty metres of black smoke hides everything. What shows of a small thing going
+  through real smoke is the wisp it drags out and the stir where it comes out, and those are made here of puffs a
+  metre and more across. The puffs move
   with the air the wakes turn, but a wing tip's vortex is finer than they are: the smoke rolled up round it is
   drawn (a spiral round a clear core, wound in the shader), not worked out. A puff is split ahead of something
   coming only once, so a second pass through the same smoke soon after finds it no finer.
-* A fuel fire on the ground burns for 3 to 30 s, far shorter than a real pool of spilled fuel would, and for its first
-  seconds it is mostly hidden by the blast's own smoke still low around it. A fire's flames are drawn from the flame its
-  particles carry, which is coarser than real flames; the tongues and folds are the shader's.
+* A fuel fire on the ground burns for as long as a fifth of what blew up would feed a pool of its width (0.6.2: half a
+  minute for 400 kg, a minute and a half for four tonnes, three minutes at most; it was 3 to 30 s). That is still short
+  of a real spill, which is deeper than that in places and burns on in puddles for a long while. The pool itself is
+  small to look at for as long as the blast's own smoke stands on it, which is a minute or so: its flames go up
+  inside the foot of the column, and what shows from outside is their lowest few metres (a low mound of flame some
+  thirteen metres wide and six high at the foot of a 4-tonne blast's smoke, seen from 150 m, where its flames are
+  reckoned to stand twenty metres); under a small blast's smoke (400 kg) it is a few orange spots showing through.
+  What is seen of the fire is mostly the patches of spilt fuel that burn round about the pool (0.6.2). **Those burn
+  by day only.** A patch throws no light on the ground (a patch of air has two real lamps, and they are the blast's
+  and the pool's): by night the patches were bright fires standing on ground that stayed black beside them, glowing
+  shapes more than fire, so a blast in the dusk or the dark (the sun lower than ten degrees) leaves its pool alone,
+  which lights the ground and its own smoke. (At twelve degrees of sun the patches are fires in daylight; at three
+  degrees and at one they were already the glowing shapes of the night.) The burning
+  pieces a blast throws out are still out within five seconds of landing: small fires cannot be drawn well, for a
+  fire is drawn on the same grid as the smoke over it, and nothing on a grid is finer than about two and a half of
+  its cells, which under a column 150 m tall is six metres or so (the patches are fed more flame than their width
+  warrants for that reason, and are all drawn much of a size; and the size of the tongues the shader cuts is one for
+  the whole patch of air, the pool's, so a patch's flame is a lobe or two). A fire's flames are drawn from the flame
+  its particles carry, which is coarser than real flames; the tongues and folds are the shader's.
 * Smoke casts no shadow on the ground and receives none from buildings.
 * A burn mark is also thrown onto anything standing in it that faces the same way as the ground (the
   foot of a landing leg, say).

@@ -26,7 +26,7 @@ void Asked()
         running = 1f,              // 0 to 1: how hard it is burning
         amount = 1f, shade = 0.8f, warm = 0.1f, lasts = 16f,   // its smoke: how much (1: a solid booster's), how light, how brown, seconds it hangs
         tint = 1,                  // which fire's colours: 0 fuel, 1 solid propellant, 2 monopropellant, 4 hydrogen, 5 methane, 6 the fuels that keep, 7 gas heated by a reactor
-        fire = 1f,                 // its flame, as burning gas: how bright (0: none, the smoke alone; 1: a kerosene engine's)
+        fire = 1f,                 // its flame, as burning gas: how bright (0: none, the smoke alone; 1: an engine's of its kind at full thrust. Before 0.6.0, 1 was a kerosene engine's whatever the kind: see "What each kind of flame is like")
         rides = ship.transform,    // what the nozzle is on: the flame (and, since 0.5.0, the young smoke) is worked out in air that goes along with this
         kind = VolumetricExplosions.ExhaustKind.Engine,   // (since 0.5.0) what it is: Engine, Burning, Dust or Spray (see below); left out, it is worked out
     };
@@ -119,23 +119,55 @@ part are made by this mod, the part still being there.
 
 ## Where the smoke goes
 
-**Since 0.5.0, where `rides` is given, the smoke rides with the ship while it is young.** It is made in the
-jet itself, at the nozzle, as the flame's gas is, in the same patch of air that goes along with the ship:
-hot, and showing no smoke while it is hot, and coming to show as it cools, over the second half of the
-flame. So the smoke turns out of the flame where the flame dies, in the same grid as the flame, and the
-column is one thing from where it begins. It leaves the nozzle at the jet's speed, slows more gently than
-the flame's gas (it is what the flame becomes, and goes on past its end) and widens by about a tenth of the
-way it goes. Puffs come close enough together (within a fifth of their width where they show) that the
-fine grid of the ship's patch does not draw them as a string of beads.
+**Since 0.5.0, where `rides` is given, the smoke is drawn with the ship while it is young.** It is made in
+the jet itself, at the nozzle, as the flame's gas is, in the same patch of air that goes along with the ship:
+hot, and showing no smoke while it is hot, and coming to show as it cools, where the flame dies. So the
+smoke turns out of the flame, in the same grid as the flame, and the column is one thing from where it
+begins.
 
-Once a puff is well behind the ship (about one and a half flame lengths, never less than 22 metres) it is
-the air's: a copy of it is begun in a patch that stays where it is, coming on over a third of a second or
-so while the one in the ship's patch fades, and the trail is drawn from there on as described below. Of
-the many puffs it takes to make the column smooth close to, only one in so many goes on, carrying the
-others' smoke: the trail behind holds as many puffs as it did. (Before 0.5.0 the smoke was laid straight
-into the trail's patch, beginning where the flame was taken to end, as a column already as wide as it would
-be there, in a grid whose cells along the trail were metres long: seen close to, the top of the column came
-on in lumps as the rocket climbed, and did not join the flame.)
+**Since 0.6.1 that young smoke is the air's from the first.** What a rocket puts out comes to rest in the air
+it is put out into within a flame's length or two; seen from the ship, it goes back past the ship at the
+ship's own speed, and its push besides. So it cools, spends its push and widens by how far from the nozzle
+it has gone, not by how long ago it left: it comes to show where the flame ends at any speed, and is as wide
+as its trail by the time the trail takes over. (Until then it left as the ship's, for the air to take up
+as it would any smoke, which thin air does slowly: behind a rocket twenty kilometres up the smoke of the
+last second kept up with the rocket and swelled, a dome on the end of the flame.) How much of it there is to
+see goes down with the air: a liquid engine's is a quarter of itself by fifteen kilometres on Kerbin and
+gone by thirty; a solid motor's goes on far higher.
+
+**How it gets to be the trail** depends on how fast the ship is going:
+
+* **Standing, and up to 25 metres a second**, a puff that is well behind the ship (about one and a half
+  flame lengths, never less than 22 metres) is the air's: a copy of it is begun in a patch that stays where
+  it is, coming on while the one in the ship's patch fades. Of the many puffs it takes to make the column
+  smooth close to, one in so many goes on, carrying the others' smoke, chosen in turn so that they are
+  evenly spaced.
+* **Faster than that** the trail is laid straight into the air, as it is without `rides` (below), a quarter
+  of a second ahead of the nozzle, where the young smoke will come to rest and as wide as it will be. None
+  of it is seen before the place where the young smoke begins to give way, the same distance behind the
+  nozzle; from there, over as far again, the one goes and the other comes, by the same curve, both told to
+  the shader every frame. It is what each hides that is cut down, not how much smoke each is taken to be, so
+  the two add up to one trail however thin the smoke. (Copies cannot do this at speed: a patch's grid is a
+  tenth of a second old when it is seen, which at six hundred metres a second is sixty metres of trail. The
+  copies came to be seen after the puffs they were copies of had gone, and the trail began after a gap.)
+
+Three more things had to be so before a fast rocket's smoke stopped being "in balls" (0.6.1):
+
+* What leaves in one frame is put on to where the flow has taken it within that frame, each bit by how long
+  ago it left. Laid along the jet by the speed it left at and no more, each frame's smoke stayed bunched
+  while the frames' lots drew apart: a ball to a frame.
+* Each puff's speed goes by where across the jet it is, and by next to nothing else. Given speeds by chance,
+  the puffs overtook one another and lay as chance would have them, in lumps as wide as the column.
+* The billows' pattern is read turned, so that no line of the grid comes back on to it for many repeats, and
+  how far it has been carried is added up in the grid's own axes. A trail lies along its grid: read
+  straight, the same small lump stood at every repeat of the pattern along it. And in a ship's patch, whose
+  grid turns with the ship, the pattern swam a metre or two at every grid, so that the young smoke's lumps
+  were a different set in every frame.
+
+(Before 0.5.0 the smoke was laid straight into the trail's patch at every speed, beginning where the flame
+was taken to end, as a column already as wide as it would be there, in a grid whose cells along the trail
+were metres long: seen close to, the top of the column came on in lumps as the rocket climbed, and did not
+join the flame.)
 
 The ship's patch is drawn after the patches that stay where they are. Two volumes that overlap cannot be
 drawn into one another; drawn in whichever order their boxes happened to be sorted, the flame showed
@@ -194,11 +226,42 @@ patch; the air goes by at the ship's speed; the ground under it is looked for af
 is turned, every time one is made, to lie along the jets. A flame worked out in air that stayed where it
 was would be left behind its nozzle between one frame and the next.
 
-Each nozzle puts out up to 1,500 bits of gas a second, enough that they overlap: each keeps most of its
-speed (the flame's length in a sixth of a second), widens, is stirred at its edge, and cools out at the
-flame's end. In thin air it opens out and is spent in half the length; in a vacuum nothing slows or stirs
-it and it only spreads. The yellow flames and the blue of one ship are kept in a patch each, because a
-patch shows its fire in the colours of one kind. The flames of four ships are drawn at once, and no more.
+Each nozzle puts out up to 5,000 bits of gas a second (about 1,300 alive at a time, whatever the nozzle's
+size; it was 1,500 a second before 0.6.0, too few for the jet to burn as one body), taken in turn from a list
+that fills the nozzle's mouth and the frame's stretch evenly, so that the jet's outline is steady. Each keeps
+most of its speed (the flame's length in a sixth of a second), widens, is stirred at its edge, and cools out
+at the flame's end. In thin air it opens out and is spent in half the length; in a vacuum it fans out from the
+nozzle's lip, cools as it spreads, and is seen only as a bright lobe a few nozzles' widths long. The yellow
+flames and the blue of one ship are kept in a patch each, because a patch shows its fire in the colours of one
+kind. The flames of four ships are drawn at once, and no more.
+
+## What each kind of flame is like
+
+Since 0.6.0 the mod knows for itself how thick and how bright each kind of engine's flame is (`tint`), and
+`fire` is against that kind's own usual: give 1 for an engine at full thrust, less for one throttled down.
+(Before, `fire` was against a kerosene engine's, and a mod had to know that a hydrogen flame was 0.38 of
+that. A mod built for either can ask: `Sources.Level` is 2 or more where the mod knows the kinds; the
+property is not there at all before 0.6.0, so ask it inside a method of its own and catch the error.)
+
+| `tint` | What burns | How it is drawn at the ground |
+| --- | --- | --- |
+| 0 | kerosene | A blinding white-hot body of gas that hides what is behind it, for more than half its length; a thin yellow and orange sheath where it meets the air; cooling out through yellow into ragged orange tongues at its far end. |
+| 1 | solid fuel | The same, half as thick again and a third brighter. |
+| 4 | hydrogen | A clear pale veil one sees through, seen by its own light alone, with four or five shock diamonds standing in it that glow of themselves: a bright disc where each shock stands, narrowing to a point behind it. |
+| 5 | methane | Between the two: bright, half clear, with diamonds. |
+| 6 | the fuels that keep | A bright clean flame, white to pale pink, thinning away to nothing. |
+| 2, 7 | monopropellant, a reactor's | Faint and clear. |
+
+How bright a flame is goes steeply with its heat (a quarter, two thirds, one and a half and nearly three times
+a fire's brightness at a quarter, half, three quarters and full heat), so its white-hot part is several times
+as bright as white paper in the sun, and its cooled orange end a dull glow: which is why the gas is sent out
+hotter than white-hot, to stay white for most of the flame's length. In thin air every kind turns into the
+clear kind: no soot, no sharp edge, cooled gas gone from sight, and what there is of it three times as bright.
+
+**Shock diamonds** stand in the jet of each of the first eight nozzles a ship says are burning, each by its
+own nozzle's width (two and a half nozzle radii apart, the first three quarters of that out); a ship of more
+nozzles than eight has them in eight. The flame's pattern, and where its edge begins to be torn, are
+reckoned from the strongest nozzle alone, and all of a ship's jets are taken to go the same way.
 
 ## Two things found on the way
 

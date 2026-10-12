@@ -75,6 +75,17 @@ nothing was changed there. The game's stock propellants have no hypergolic tank.
   of the wind against the fire's own buoyant speed, DNV, above).
 * **Burning pieces** send up a thin plume of their own, narrow at the piece, and a piece still flying leaves a
   trail.
+* **A pool burns for as long as its depth lasts.** A large pool of liquid fuel burns down at a steady rate whatever
+  its width: 0.039 kg a second from each square metre for kerosene, 0.054 for jet fuel (Babrauskas, *Estimating large
+  pool fire burning rates*, Fire Technology 19, 1983), which is three to four millimetres of its depth a minute. So
+  how long a spill burns is how deep it lies: a centimetre of kerosene is gone in about three minutes. **In the
+  mod** (0.6.2) a fifth of what blew up is taken to be left in a pool as wide as the fire is drawn, burning at a
+  twentieth of a kilogram a second to the square metre: 2.6 seconds times the kilograms to the power 0.42, which is
+  half a minute for 400 kg, a minute and a half for four tonnes and three minutes at most. Until then it was 3 to
+  30 s whatever was spilt. Spills that overlap burn as one pool as wide as both together; and some of what is spilt
+  burns where the blast threw it, in one to three patches round about the pool, which are what is seen of the fire
+  while the blast's smoke stands on the pool (in daylight; with the sun lower than ten degrees the pool burns alone: see [Limits](Limits))
+  (`Plan.cs`, `burn`; `SiteBlasts.cs`, AddFire).
 
 **What was wrong:** the smoke of a burning piece of wreckage (fed in by Fragmentation) was laid as an engine's is:
 thrown out at twenty metres a second, a puff every half second, each puff hanging as a dark ball over the wreck; a

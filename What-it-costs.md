@@ -83,5 +83,26 @@ whatever was changed (see the last point for why):
   Splitting is held to 150 puffs a frame and to once for each puff (split again while still in the way, the same
   ball took the patch from 4,500 puffs to 27,000 in fifteen seconds), a patch keeps at most eight wakes, and the
   shader looks at them only inside a box round them all.
+* **A fire left burning on the ground** (0.6.2 lets it burn three times as long and more): by day nothing that one
+  run against another can tell; by night perhaps a frame or two a second. Each a blast beside the pad in a scene
+  loaded afresh, seen from 150 m, the frame limit off, a picture taken at each mark (2026-10-10, development build,
+  frames a second since the mark before):
+  * 400 kg by day, the pool alone. The fire as it was (out after 10 s): 38.0, 40.9, 44.8 and 42.2 at 12, 16, 20
+    and 25 s (3,300 particles falling to 2,800). The fire as it is (out after 33 s): 38.1, 40.9, 44.1 and 43.7 (3,700).
+  * Four tonnes by day, the pool alone (out after 87 s): 41.0 to 43.5 from 20 to 60 s with it burning (9,350
+    particles falling to 6,000, the fire's own some 2,000 of them), 40.3 at 75 s as it died down, 42.5 at 90 s with
+    it out; 40.4 before the blast.
+  * Four tonnes by night, the pool alone: 35.3 to 39.5 from 20 to 60 s with it burning; the fire as it was, in a
+    scene of its own, 38.8 and 38.5 at 30 and 40 s with it out. (By night the pool's light on the ground is a real
+    lamp, and Natural Light's exposure follows the fire.)
+  * **What the patches round the pool cost: nothing that can be told.** They add 800 to 900 particles to a 4-tonne
+    blast's 8,600. Switched back and forth in one sitting (`TestBlaze` 0 and 2, the same blast three times each way,
+    alternately, the frame limit off): 45 to 47, 45 to 46 and 43 to 46 frames a second with them over the first
+    forty seconds, 45 to 47 and 42 to 45 without (a third run without them read 33 to 41, having idled at 39 before
+    its blast where the others idled at 53 to 56). The first comparison, of two runs forty minutes apart, had read 1
+    to 5 frames a second against them: the game's own rate moves by more than that from one hour to the next.
+  * What bounds it: spills that overlap burn as one pool (a rocket blown up tank by tank in one place used to leave
+    up to eight pools on the same spot, each sending up bits as if it were alone, 220 a second at most apiece), a
+    patch of air still has no more than eight fires, and patches are left out when six are burning already.
 * Without the four visual mods none of this has been measured.
 * Lower `quality` if it is too heavy: it thins the particles and shortens the walk through the smoke.

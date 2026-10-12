@@ -39,6 +39,25 @@
 * A fire left on the ground breathes. With each breath a bubble of hot gas goes up from it, turning over
   as it climbs and drawing the air in behind it; one after another these carry the smoke up as a column,
   roll it into billows on the way, and pull nearby smoke in towards the fire.
+* **It burns for as long as there is fuel for it** (0.6.2). A pool of kerosene burns away at about a
+  twentieth of a kilogram a second from each square metre; taking a fifth of what blew up to be left lying
+  in a pool as wide as the fire is drawn, that is half a minute for 400 kg, a minute and a half for four
+  tonnes, nearly three minutes for twenty, and never more than three, dying down over the last two fifths
+  of it. Until 0.6.2 it was three seconds to half a minute whatever was spilt (fifteen seconds for a
+  tonne), and a wreck's fire was dying down by the time its blast's smoke had lifted enough for it to be
+  seen. And what is spilt where a pool is burning already runs into it: one pool as wide as both together,
+  burning for as long as their fuel lasts over that width. (A rocket that comes down in one place blows up
+  tank by tank; each used to leave a pool of its own, up to eight of them on the same spot.)
+* **Spilt fuel burns round about the pool too** (0.6.2). Not all that a blast spills lies in one pool under
+  it: some is thrown out and burns where it falls, in patches from just inside the fireball's rim to half
+  as far out again, further the way the wreck was going. One for a blast a few metres wide, three for a big
+  one; each a fire of its own, a quarter to a half as wide as the pool, its flames standing a few times its
+  width, out sooner than the pool is. They are what is seen of the fire first, and for most of the time it
+  burns: the pool is under the foot of the blast's own smoke for its first minute, and until 0.6.2 it was
+  all there was. In daylight only: with the sun lower than ten degrees a blast leaves its pool alone (the patches throw no light on the
+  ground, and by night that shows: see [Limits](Limits)).
+
+![A 4-tonne and a 400 kg blast beside the pad, before and in 0.6.2, each picture in a scene of its own loaded afresh, in still air, from 150 m. By day the old fire is one small blob under the smoke and is out by 30 s (10 s for 400 kg); the new one burns round about the pool too and goes on for a minute and a half (half a minute). By night the old fire has left a dead grey column by 40 s; the new one still burns under it and lights it](img/explosions-fires-burn-on.jpg)
 * It leans and drifts on a wind, when there is one, and mostly there is none. The game has no wind, so
   one is made up for each place and half hour (setting `breeze`): nine times in ten the air is still, and
   smoke goes straight up on its own heat and hangs where it is; otherwise it is most often a light air or a

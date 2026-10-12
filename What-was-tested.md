@@ -354,6 +354,104 @@ but for drawing a ship's patch after the others), the release build, a landing u
 engine still burning as its stage is cast off, two rockets on the pad at once, the Making History launch
 sites' pads (found, each with its grate and two ends, but not launched from), other worlds, Linux, Windows.
 
+**Version 0.6.0** (2026-10-10, afternoon, on the Mac: engines' flames made bright, each fuel its own; and the
+changes that came from the Windows PC the same day). Development build, the game started afresh on it:
+
+* Engines' flames on the test stand (one engine held burning in mid-air, the camera's exposure held still), each
+  set beside the game's own in the same scene: a Mainsail at 400 m, 6, 12, 18, 26, 45 and 80 km; a Swivel at full
+  and at three tenths of full; a Kickback; a Vector at 400 m and 80 km and a Mammoth (four nozzles: diamonds in
+  each jet); a Poodle at 400 m and 80 km; a Spark; a Nerv at 400 m and 80 km. Frame by frame for a Mainsail over
+  36 frames at sixty a second: the flame's whole reach steady to 7 pixels in 1,051, the reach of its white-hot
+  part to 29 in 831. A vacuum plume photographed live at 35 frames a second and filmed at sixty: the same size
+  (it had been twice as long at the lower rate, before the gas was made to cool by the time gone).
+* Lift-off of the three-engine test rocket by day and by night with Rocket Smoke, and a Kerbal X's first 22
+  seconds. Frame rates, a Kerbal X from the pad, the smoke on in both, two flights each way: 35.4 and 38.4 frames
+  a second in its first four seconds with the game's and Waterfall's flames, 40.7 and 40.0 with these; 40.1 to
+  42.7 and 43.5 to 46.2 over the next twelve (an Apple M5 Pro, 1280 by 720, Scatterer, EVE, TUFX, Waterfall,
+  Natural Light, Natural Weather). 12,150 particles with ours, about half of them smoke.
+* The shaders as they are now packed (each texture's uniform given a location where the driver has the extension
+  for that, which this Mac's OpenGL 4.1 has not): all six compile here, with a warning that the extension is not
+  supported, and each bundle holds that very text (`tools/shaderpack/glcheck_all.py`). In the game: a 4-tonne and
+  a 2-tonne blast by the pad (the volume, the half-size picture enlarged, the shock, the smoke's shadow on the
+  pad, the burn mark), nothing drawn pink.
+* The library: `grids are made by vfxgrid....dylib` in the log with each system's native calls in methods of
+  their own; and the check for a file macOS has marked as downloaded, on two scratch files, one marked by hand.
+
+**Not tested** for 0.6.0: the release build beyond its start, a lift-off and the game's log (see the README's
+dates); a flame's look at a landing under power, on a plane, or on another world; a ship of more than eight
+nozzles; methane (no engine of the game's burns it); Linux. **Windows: nothing of 0.6.0's flames** (the smoke's
+Direct3D shader has not been built from this version: until it is, Windows draws the new gas with 0.5.0's shader).
+
+**Version 0.6.1** (2026-10-10, evening, on the Mac: engines' smoke reworked after pictures the user took of it in
+flight: a row of balls behind the flame, a stretch that "generates" and then "becomes different", a dome on the
+flame high up). Each of these in a flight of its own on the development build, filmed frame by frame, sixty frames
+to the second, from 60 to 150 m behind the rocket:
+
+* A small liquid-fuelled rocket with two solid boosters, flown by the autopilot: at 0.4, 1, 3, 7, 11, 15 and 20 km
+  (to 850 m/s), one column from the flame's end at every height, its lumps going back along it from frame to
+  frame, no row of balls, no gap where its trail takes over, nowhere wider than its trail. On to 44 km: the smoke a
+  thin veil by 26 km and gone by 32, the flame a short bright lobe.
+* A Kickback solid booster alone, with fins (to 1,240 m/s at 21 km, flying some way aslant of its own way through
+  the air): the same. Where every puff was, written out along the flight line: the young smoke and its trail
+  within three metres of one line, of nearly one width, and as much smoke in each to the metre.
+* The Kerbal X: the same; 37 and 41 frames a second at 0.5 and 3 km, with 16,000 and 12,000 particles (0.6.0: 24 to
+  29 from 6.6 km up, as one of the helpers measured it).
+* Lift-off from the pad by day and by night: the trench's ends, the column under the flame lit by it at night, and
+  nothing to be seen of the change, as the rocket passes 25 m/s, from copies of the young smoke to a trail laid straight.
+* Every shader of every mod compiled as packed (`glcheck_all.py`), after the smoke's was changed.
+
+**Not tested** for 0.6.1: a solid motor still burning above 21 km; a jet pointing far from the way the ship is
+going (a landing under power, a plane); other worlds; Linux. **Windows: nothing** (the smoke's Direct3D shader must
+be built again from this version on a Windows machine: until it is, Windows draws 0.6.1's smoke with 0.5.0's shader,
+in which the trail's cut is the old one and the young smoke does not give way to it).
+
+**Version 0.6.2** (2026-10-10, night, on the Mac: the fire a blast leaves on the ground burns for as long as there
+is fuel for it, spills that overlap burn as one pool, and by day spilt fuel burns in patches round about the pool).
+Development build, every run a blast set off beside the pad in a scene loaded afresh, in still air (`TestWindSpeed
+0`), late in the afternoon (the sun 16 degrees up) or three hours on, at night; pictures from 150 m at twelve marks
+between 1 and 60 to 90 s, the fires counted once a second; before and after by `TestBlaze` (1: the fire as it was,
+which is 0.6.1's to the last number; 2: the new one without the patches):
+
+* **How long it burns.** 400 kg: out 10 s after the blast as it was, 33 s as it is (reckoned 10.0 and 32.2). Four
+  tonnes: 29 s as it was (27.3), 87 s as it is (84.7). (The counts are a second or two late.)
+* **Four tonnes by day.** As it was: the fire shows from 9 s at the foot of the smoke, at 20 s a soft blob of flame
+  some eleven metres wide and six high with an orange glow in the smoke over it, smaller at 25 s, out by 30 s, the
+  column still standing on the spot at 60 s. As it is, the pool alone: the same low mound of flame, some thirteen
+  metres wide and six high at 40 to 50 s (its flames go up inside the column), a tongue of flame over it at 60 and
+  75 s as the smoke thins, six frames in a row at 45 s alike. As it is, with its patches (as installed by day): two
+  fires clear of the smoke 6 s after the blast, three from 12 to 40 s, each with flames eight to ten metres tall,
+  going out one by one from 40 s; the pool still burning at 60 s.
+* **400 kg by day.** As it was: no fire to be seen at any mark. The pool alone: orange spots through the foot of the
+  smoke from 9 to 25 s. With its two patches: a fire at the smoke's edge 3 s after the blast, two at 9 s, low flames
+  along its foot to 30 s.
+* **Two spills that overlap** (1,333 kg each, 6 m and a second and a half apart, the pool alone): one fire
+  throughout, one lamp once the blasts' own flashes had gone, and at 30 to 40 s a bright pool with a tongue of flame
+  some fifteen metres up the side of the column.
+* **Four tonnes by night** (Natural Light's exposure as the user has it). As it was: the smoke lit orange from below
+  until the fire went out, then a grey column in the pad's floodlights from 30 s. The pool alone, as installed by
+  night: the pool glowing at the column's foot and lighting it and the ground to 60 s and beyond. With the patches
+  (`TestBlaze 3` now): bright fires on ground that stayed black beside them, like glowing shapes; so they are left
+  out after sundown.
+* The before-and-after sheet on [What the smoke does](What-the-smoke-does) is made of these pictures, eight of
+  them, each checked against its caption.
+
+* **The rule that leaves the patches out, run either side of sunset** (2026-10-11, just after midnight; the same 4-tonne
+  blast, from 150 m, the sun's height read from the weather's own figures; pictures in
+  `~/.ksp-ai-bridge/pictures/fx/sundown/`). As first written the rule was the horizon, and it switched there: four
+  fires (the pool and three patches) with the sun 2.9 and 1.1 degrees up, one (the pool) with it 1.1 and 4.0
+  degrees down. But with the sun that low the scene is as good as dark already, and the patches were the same
+  glowing shapes on unlit ground that they are by night; the pool alone, a degree after sunset, looked right. So the
+  rule was moved to **ten degrees of sun**, and run again: at 12.1 degrees four fires, burning in daylight round the
+  smoke's foot as they should; at 9.2 degrees the pool alone.
+* **What the patches cost, switched off and on in one sitting** (the same blast three times each way, alternately,
+  by day, the frame limit off, frames counted over seconds 0 to 40): with the patches 45 to 47 frames a second, 45
+  to 46, 43 to 46; without them 45 to 47, 33 to 41 (that run was at 39 before the blast, where the others idled at
+  53 to 56: the machine, not the fire), 42 to 45. Nothing that can be told apart; the patches add 800 to 900
+  particles to the blast's 8,600.
+
+**Not tested** for 0.6.2: a blast that came in at speed (its patches should lie further the way it was going); a big wreck blown up part by
+part; grass (every blast here was on the pad's paving); slopes; other worlds; the release build; Windows and Linux.
+
 **On Windows** (2026-10-09, version 0.5.0 as it stood that evening, release build; Windows 11, KSP 1.12.5 from
 Steam on its own Direct3D 11, an NVIDIA GeForce RTX 4080 SUPER, 1280 x 720 windowed; a copy of the game with
 no other mods but Keystone, Smooth Portraits, Kerbal Skins, Warm Start and the AI Bridge; a new sandbox save). The shaders were compiled for Direct3D
@@ -432,4 +530,26 @@ oxidizer=2200 cause=crash speed=60", 45 m east and 35 m north of the craft, the 
   the Mac's and Linux's calls as it compiled the methods that held all three systems' calls. Each system's calls are now
   in methods of their own: on the release build, none of those lines.
 
-Not tested on Windows: other graphics cards.
+**On Windows, 2026-10-11** (0.6.3; the six shaders built for Direct3D again that day from the smoke's shader as
+0.6.0 and 0.6.1 changed it; the development build with every mod of the family, and then the release builds; the
+same computer, by day). Each thing was filmed frame by frame and set beside the same thing filmed with the game
+started on OpenGL (`-force-glcore`):
+
+* Kerbal X from the pad, from 75 m: at ignition a white flame and a ring of orange fire on the grate, smoke out of
+  both ends of the trench; a flame longer than the rocket, white at the nozzles and yellow to orange behind, lighting
+  the pad; a dark column behind the rocket, thinning over a quarter of a minute, with its shadow on the grass.
+  Kerbal 1-5's two solid boosters: pale smoke pouring from the trench's ends and rolling out wide, a dark column.
+  Direct3D and OpenGL alike.
+* Kerbal X let fall by the pad from 32, 110 and 150 m: the flash, a ball of fire with flames in brown smoke, the
+  cloud's shadow, fires left burning on the ground. A Kerbal 1 from 45 m onto the road: earth thrown up in a ring,
+  a scorched scar, three fires at the wreck's pieces.
+* With Natural Weather's clouds in the sky the far clouds were drawn over all of this smoke on Direct3D, which draws
+  the whole scene with one camera (on OpenGL the near camera draws near smoke after the far camera's clouds).
+  Mended in Natural Weather (its clouds are laid on before the see-through things while the camera is below them):
+  see that mod's Clouds page for what is still wrong.
+* The launch and the Kerbal 1's fall again with TUFX moved out of the copy (the game then draws straight to the
+  screen, 2x smoothed edges): the same, with less glow round the flame.
+* No exception from the mod in the game's log. On the release builds: `smoke is drawn as a volume (by the shaders
+  built for Direct3D11, from shaders-windows.bundle)`, a lift-off and climb seen.
+
+Not tested on Windows: other graphics cards; of 0.6, how long the fires on the ground last, other worlds, night.
