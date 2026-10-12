@@ -226,11 +226,47 @@ patch; the air goes by at the ship's speed; the ground under it is looked for af
 is turned, every time one is made, to lie along the jets. A flame worked out in air that stayed where it
 was would be left behind its nozzle between one frame and the next.
 
-Each nozzle puts out up to 5,000 bits of gas a second (about 1,300 alive at a time, whatever the nozzle's
-size; it was 1,500 a second before 0.6.0, too few for the jet to burn as one body), taken in turn from a list
-that fills the nozzle's mouth and the frame's stretch evenly, so that the jet's outline is steady. Each keeps
-most of its speed (the flame's length in a sixth of a second), widens, is stirred at its edge, and cools out
-at the flame's end. In thin air it opens out and is spent in half the length; in a vacuum it fans out from the
+Each nozzle puts out up to 5,000 bits of gas a second (it was 1,500 a second before 0.6.0, too few for the
+jet to burn as one body), taken in turn from a list that fills the nozzle's mouth and the frame's stretch
+evenly, so that no lump comes of where the bits happen to fall.
+
+**How the gas goes, since 0.6.4.** Until then each bit kept most of its speed to the flame's end (the flame's
+length in a sixth of a second), and the whole came out the same from one moment to the next. The flame's owner,
+on playing with it (2026-10-11): "The fire on the rocket fire moves very slowly. If the rocket's turning, the
+fire acts like a rod. It doesn't bend at all. It doesn't act like fire." Three things were behind that, and
+each is changed:
+
+* *It slows as a jet does.* A jet is slowed by the air it draws in at its sides, and draws in the more the
+  faster it goes: past a first stretch where the air has not reached its middle (a quarter of the flame, in
+  thick air), its speed falls off as one over how far it has come. So the gas leaves faster than it did (nine
+  of the flame's lengths a second), is at a fifth of that by the flame's far end, and has been out two or three
+  times as long there as before. That slow end is what is left behind when the ship turns, and what the wind
+  takes. (As it slows it spends longer in every metre, so some of the bits are spent early, by chance, and each
+  that is kept burns for those that were not: the count of bits is what it was. And it cools by how far it has
+  come, since it is the air drawn in on the way that cools it: the flame is as long, and coloured along its
+  length, as before.)
+* *A swinging nozzle leaves its gas behind.* The patch of air a flame is worked out in is fixed to a point on
+  the ship, and when the ship turns that point swings. Whatever was in the patch swung with it. Now the change
+  in the patch's own speed over the ground, step by step, is taken off everything in it: the gas goes on as it
+  was going, and the nozzle moves away from it.
+* *It does not come out even.* How much gas, how hot, how fast and how hard thrown outward now change smoothly
+  with the moment a bit leaves and the place round the nozzle it leaves from, and the whole jet wavers a little
+  about its line. Those differences go down the jet with the gas, at the gas's speed, and are what is seen to
+  stream. They go by the moment, not by the frame (a frame's own rhythm showed as lumps, once), and die away as
+  the air thins, where there is nothing to tear the jet.
+
+And the pattern the flame is drawn with (below) runs down the jet five times as fast as it did: it was made slow
+so that the game's smoothing between frames should not blur it, and took eight seconds to go the length of a big
+engine's flame, which is what read as "moves very slowly".
+
+Seen so far: one kerosene engine on the test stand, turned to and fro at 25 degrees a second (the flame's far end
+trails in an arc where it was a straight shaft; `tools/dev/flame_turn.py`), a lift-off and a climb to a few
+kilometres (as long and as bright as before, the smoke beginning at its end as before), and the frame rate at
+lift-off, by turns, the same to within the noise. **Not yet looked at:** hydrogen and solid flames, thin air, the
+pad at night, a whole ascent; and the drawn pattern still lies along the nozzle's own line, so in a hard turn the
+streaks in the flame's far end do not follow its bend. Nothing here is a shader's: it is the same on Windows.
+
+Each bit widens as it goes, is stirred at its edge, and cools out at the flame's end. In thin air it opens out and is spent in half the length; in a vacuum it fans out from the
 nozzle's lip, cools as it spreads, and is seen only as a bright lobe a few nozzles' widths long. The yellow
 flames and the blue of one ship are kept in a patch each, because a patch shows its fire in the colours of one
 kind. The flames of four ships are drawn at once, and no more.
