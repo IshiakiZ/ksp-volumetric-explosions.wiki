@@ -11,7 +11,7 @@ by the sun, the sky and the fire, and drawn by a shader that walks a ray through
 the way Counter-Strike 2 draws its smoke grenades. There are no pictures of explosions in this mod. It
 needs no other mod and changes nothing but the look.
 
-![A blast on the launch pad, with the mod](img/volumetric-explosions.gif)
+![A tank of fuel bursting beside the launch pad, with the mod (0.8.0)](img/volumetric-explosions.gif)
 
 ![The game's own explosion and this mod's](img/explosions-compare.jpg)
 
