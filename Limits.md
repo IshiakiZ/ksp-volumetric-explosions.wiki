@@ -82,6 +82,5 @@
   warrants for that reason, and are all drawn much of a size; and the size of the tongues the shader cuts is one for
   the whole patch of air, the pool's, so a patch's flame is a lobe or two). A fire's flames are drawn from the flame
   its particles carry, which is coarser than real flames; the tongues and folds are the shader's.
-* Smoke casts no shadow on the ground and receives none from buildings.
 * A burn mark is also thrown onto anything standing in it that faces the same way as the ground (the
   foot of a landing leg, say).

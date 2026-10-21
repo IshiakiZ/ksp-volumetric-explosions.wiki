@@ -28,8 +28,18 @@ sparks. Parts torn off by over-stress or pressure come apart quietly.
 **Where it is.** Air density sets how far the blast spreads before the air stops it, how the smoke
 rises and how long it hangs. Thin air (Duna, or high up) lets a blast spread nearly twice as far, and
 what it throws out spreads as much wider and thinner on the way: a wide, see-through cloud. In a vacuum there is no smoke: the fire flies outward, thins and is gone,
-and dust flies in clean arcs and drops back. With no oxygen in the air, fuel without its own oxidiser
+and dust flies in clean arcs and drops back. What is let out and does not burn (fuel with nothing to burn it, a burst tank)
+boils at once in a vacuum, and the boiling freezes most of it into fine grains: a white cloud flying out in straight lines,
+never billowing (since 0.8.0). It is as thick as what was let out (grains of some fifty micrometres hide as much as their own
+cross-section: through the middle of a cloud R across, a column of 3A / (2 pi R2), A being 37.5 m2 for each kilogram), so a
+tonne let go is a white ball, solid for its first seconds and thinning with the square of its size as it spreads, gone in
+some twenty seconds; ten tonnes in some forty. (Real vented propellant in orbit is seen for that long: a Space Shuttle's
+water dump was photographed 2.5 km long, Pike 1990.) With no oxygen in the air, fuel without its own oxidiser
 does not burn. Dust takes the colour of the ground of that body and biome. At night the smoke is lit
-only by its own fire. On water there is spray and mist, and under water no fire.
+only by its own fire. On water there is spray and mist, and under water no fire. A cloud started by a blast at the
+sea's surface is water thrown up, not smoke: it is cut into billows half as deep as smoke's, and its lumps shade one
+another half as much, so a splash reads as bright, finely grained spray. (Cut as smoke is, a big splash seen from the
+camera following the craft in read as one soft grey lump stamped over and over; 2026-10-20. The development switch
+`SeaBillows`, 1, draws it as smoke again.)
 
 ![At night, on Duna, on the Mun and in orbit](img/explosions-places.jpg)

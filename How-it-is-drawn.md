@@ -129,3 +129,10 @@ the settings switches it off.
 **Lamps** (0.5.0). At night smoke is lit by the lamps round about as well as by its own fire: the four of the
 scene's lamps that light a patch most, each falling off much as the game's own lamps' light does. See
 [engines' smoke and flames](Engines-smoke-and-flames#lamps).
+
+## With Smooth Running
+
+Where Smooth Running draws each frame at its own moment (carrying every craft on to where it has got to between the
+game's physics steps), a patch that goes along with a ship (an engine's flame, its young smoke) is drawn where that ship
+is drawn, and one kept beside the ship flown in space where the ship flown is: read from Keystone by name, so this mod
+needs neither (2026-10-18). Without it, a flame would stand behind its nozzle by up to a step: five metres at 260 m/s.

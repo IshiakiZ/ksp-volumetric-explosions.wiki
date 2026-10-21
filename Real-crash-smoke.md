@@ -95,6 +95,11 @@ as a row of white balls. **Now:** something burning with no jet sends its smoke 
 hot and unseen as it leaves the fire and coming into view as it cools, rising at a couple of metres a second and
 widening as it climbs; dust a wreck throws up is cold, low and mostly the ground's colour; a split tank's spray is a
 low mist that thins away within a second or two. (`SiteExhaust.cs`, Smoulder and Spray; `SiteBlasts.cs`, Trail.)
+**Since 0.8.0** a bigger fire's plume goes up faster, as real ones do: a plume's speed grows as the fifth root of the
+fire's heat (McCaffrey's plume), and a fire burning over an area gives heat as the area, so beyond a wreck's size (1.5 m)
+its smoke rises faster as the fire's width to the 0.4: some ten metres a second off a pool of fuel 28 m across, whose
+smoke now stands as a black column leaning with the wind (Fragmentation's burning spills, 2026-10-18), where it had
+lain over the fire as a low ball.
 
 ## Things going through smoke
 

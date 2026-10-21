@@ -80,3 +80,30 @@ and fireballs look like, how films and games draw fire, and what the mod now doe
   licking up at the speed of its own rising gas and swept back when the ship moves; until now it was drawn as an engine's
   jet thrown from a point at sixty metres a second, a torch standing off the wreck. (Fragmentation's burning wreck also
   raises the place it gives by half the fire's size: see the report to it.)
+
+## Fire that reads as fire (2026-10-18)
+
+The owner, 2026-10-17: the explosions' fire "is kind of just a glowing volumetric orb and doesn't really look like fire".
+The rendering chat researched it (photographs of fuel fireballs, the fire captured from the game and drawn again in its lab:
+`research/rendering/experiments/fire-look.md`) and five changes came of it, each filmed in the game against the fire before
+(the same crash of 4,000 kg of fuel and oxidiser beside the pad at 60 m/s, frame by frame, by day and at dusk):
+
+* **The glare behind a fire** at an eighth by day, in full at night, blended at dusk: it stood a yellow halo round young
+  fireballs and a glowing pillow at the foot of pool fires. `TestGlare 1`: as before.
+* **The thick flame folded** at its billows' size, with dark sooty creases between; the fire's light stopped by the smoke
+  in its way (a tenth of what a straight line through it would stop, then a twenty-fifth for fires in the open); the smoke
+  round it no longer dazzled out of its own light; hot smoke glowing from within, no hotter than an orange heat; a fuel
+  blast's dust 0.4 as much and darkened by its soot. `TestFire 2`: as before.
+* **At dusk** the fire's light on the smoke beside it twice as strong (a fireball's face gives off tens of times the sun's
+  light for the sky it fills): the young fireball gold-orange again where the folds alone had left it pale. `TestDusk 1`:
+  the fire lit as before this.
+* **Lifted by its own heat:** a fuel fireball rises at about the root of g x its radius x its density deficit, some 14 m/s
+  for one 50 m across: 1.4 root R (its rind 0.8), where it rose at 0.5 root R (5 m/s) and lay on the ground as a dome for
+  its first seconds. It now stands up off the ground into a column and a rolling cap within a second; at dusk the dome with
+  the old rise was an evenly glowing orb, with the new one a column with tongues of flame. `TestRise 1`: as before.
+* **Re-entry:** the plasma no longer thinned as a plume in a vacuum is (it was a smooth bell at 70 km) and its colours
+  brought down from 6.7 times paper-white: a torn wake from the craft.
+
+Films: `dist/progress/fire-day-before-after-2026-10-18.mp4`, `fire-dusk-before-after-...`, `reentry-before-after-...`,
+`fire-before-now-2026-10-18.mp4` (by day, then at dusk). At night (Natural Light's glow from white, the same morning) the
+young fireball's core blooms as a camera's would.

@@ -106,3 +106,46 @@ whatever was changed (see the last point for why):
     patch of air still has no more than eight fires, and patches are left out when six are burning already.
 * Without the four visual mods none of this has been measured.
 * Lower `quality` if it is too heavy: it thins the particles and shortens the walk through the smoke.
+
+## The library's second use: pictures read back without waiting (2026-10-18)
+
+The library built for the grids (`vfxgrid.c`) now also holds an asynchronous read of pictures from the graphics card for
+OpenGL (`asyncread.c`: the copy begun on the render thread into a pixel buffer behind a fence, collected a few frames
+later when the fence has passed), which Unity 2019.4 does not have there. Keystone's read-back takes it by name, for
+Natural Weather's shadow at the craft and Natural Ocean's white water: measured on the Mac, their main-thread time went
+from 7-8 ms a frame each (35 ms at worst) to what it is with the read left out. Nothing of this mod changes; with the
+library switched off (`native = false`) or not there, those mods read as before.
+
+## The smoke's shader without its testing switches (2026-10-18)
+
+The smoke's shader carries the code of two switches that only a development build ever sets (its test views and its rounds of
+marching). That code costs the card even where it never runs. So the shader is packed once more from the same text with those
+two held at nought, and the smoke is drawn with that copy whenever neither is set: the walk 6-17 % cheaper in the rendering
+research's lab, the picture the same to the bit (`research/rendering/experiments/smoke-shader-variants.md`). Seen in the game:
+a rocket's flames as before. The copy's Direct3D version is built on the PC with the rest.
+
+## The game's own thread spared (2026-10-18)
+
+Measured on the Mac in fresh games (a first explosion and a first lift-off are first-time work that only a fresh game shows)
+and on climbs, with the development build's marks through the mod's frame:
+
+* **The first explosion of a flight** stalled the game 179-183 ms: its shaders' programs are now made as they load, and a
+  fuel crash is set off out of sight beyond the horizon at the scene's start (with a faint light, so the card builds its lit
+  kinds then): the first real one's worst frame is 40-51 ms, like the rest.
+* **Patches' grids and textures kept** for the patches to come (a patch is some 15 MB of grids and eleven volume textures)
+  and a patch's worth made ahead on a worker while there are patches: three begin in the one frame at a lift-off.
+* **Grids handed to the card from its own thread** on OpenGL (the library's `volumesend.c`): Unity's `Apply` of megabytes a
+  frame filled its queue to the render thread and the game's thread then waited 10-18 ms; now a memory copy, 0.2 ms a grid.
+  The library needs each texture's name on the card, which asking for stalls the game while anything is drawn; so the
+  textures of **nine patches** are made and named at the scene's start (six were too few: a climb has up to seven patches,
+  and a ninth of its grids went the slow way, 5-17 ms of a frame each; now 8 of 1687).
+  Since the evening of 2026-10-18 the render thread sends them through a buffer of the card's own (a pixel unpack buffer,
+  made anew each frame), which the card copies from in its own order: sent straight from the library's memory, a texture
+  the card was still reading for an earlier frame could hold the render thread up (4.1 ms for one 0.25 MB texture on a
+  climb). On four climbs taken in turn: 0.47 ms of the render thread a frame against 0.74, no texture waited, the frames
+  alike.
+* **A new patch made cheaper:** the library keeps two ended patches' work areas (23 MB each, cleared as they were made:
+  0.5-5.5 ms of the game's thread at every new patch, and a climb begins one every three or four seconds), and the kept
+  arrays are cleared on a worker as they are put away: in a climb's new patches the library's part 2.7 ms to 1.9 on
+  average, the arrays' 0.9 to 0.6.
+* Smooth Running, where it is installed, compiles this mod's lift-off code ahead too (a few seconds into the first flight).
