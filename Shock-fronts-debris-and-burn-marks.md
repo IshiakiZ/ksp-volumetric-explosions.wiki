@@ -72,6 +72,44 @@ water, a white dome of spray rising and spreading over twelve seconds; 3 m over 
 splashing white where they came down. The water's own dent was not told apart in those pictures. (A hump that seemed to rise
 over the fireball in its first half second was the shock front bending the view behind it, as it does over land.)
 
+## A blast that pushes (0.9.0, off as installed)
+
+With `blasts_push = true` in the settings file, a blast pushes the craft round it and breaks what it knocks harder than it
+can take. It changes the game (a tank going up on the pad can split the rocket beside it), so it is off as it comes. The
+equations are the published ones, not any other mod's (BDArmory, which also pushes and breaks parts with blasts, was what
+suggested it).
+
+**The blow.** What reaches a part from a blast is the squeezed air going past it: an impulse, the pressure over the time it
+lasts, in pascal seconds. In the open air it is Kinney and Graham's (1985, *Explosive Shocks in Air*), by the distance over
+the cube root of the charge in kilograms of TNT; in thinner air as Sachs's scaling has it (distances as at sea level by the
+cube root of the air's pressure; the blow less by its pressure to the two thirds, more by how much slower sound is). Where
+the air is thin, the blast's own gas strikes before the air has stopped it: as much of its momentum falls on each square
+metre as the sphere it has spread to; in a vacuum that is all there is, and it reaches a few tens of metres. The charge is
+the one the mod gives every blast (a tenth of the propellant that burns), and 1.8 times that on the ground, half of whose
+blast comes back up off it.
+
+**On a part.** The front reaches each part as it goes out (faster than sound where it squeezes the air hard), once. The
+blow falls on the area the part turns to the blast (its colliders' extent across the way the blast comes), more for the
+air piling up against it as it strikes: twice the blow where the front squeezes the air a little, up to eight times where
+it squeezes it hard (a shock turned back off a wall), six tenths of that for a part, which is not a wall. Less than a third
+of it reaches a part with something between it and the blast (another part, the ground, a building). It pushes the part
+away from the blast, and turns it. A part knocked faster than it could hit the ground and survive (its crash tolerance) is
+broken as a crash breaks it, and what it held goes up after it: a light, wide part (a fin, a nose cone, a solar panel)
+breaks further off than a heavy one, and a broken decoupler splits the craft.
+
+| A Jumbo's 36 t going up on the pad (6.5 t of TNT on the ground) | at 30 m | 100 m | 300 m | 1 km |
+| --- | --- | --- | --- | --- |
+| the front squeezes the air by | 345 kPa | 26 kPa | 5.6 kPa | 1.6 kPa |
+| a kerbal (0.6 m², 94 kg) is knocked at | 28 m/s | 5.7 m/s | 1.8 m/s | 0.5 m/s |
+| a solar panel (1 m², 25 kg) at | 175 m/s | 36 m/s | 11 m/s | 3.3 m/s |
+
+Tried (2026-10-24, the Mac): two tonnes of propellant set off on the pad 15 m from the test rocket (360 kg of TNT on the
+ground, 185 kPa there): the parts facing it took 500 to 620 Pa s, those behind others under a third of that; its four fins,
+two nose cones and two decouplers broke (fins knocked at 19 to 72 m/s against a tolerance of 4), the tanks, engines,
+boosters and pod were shoved at 0.4 to 3 m/s, and the rocket came apart at its decouplers. In space only the gas's own push,
+looked at in its numbers only. On Windows (2026-10-25, the PC, its own Kerbal X, the same blast 15 m off): both decouplers,
+the battery, the solar panels and both nose cones broke, the rest was shoved at 0.4 to 5.4 m/s, and the rocket came apart in three.
+
 ## Pieces of the ship
 
 When a part is destroyed, pieces of that part may be thrown out: patches of its own skin, torn off

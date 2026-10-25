@@ -178,7 +178,10 @@ does:
 
 * **It is laid along the way the nozzle went**, a puff for every so much of the way, so that an engine going
   at any speed leaves a trail and not a row of balls. It begins towards the end of the flame, is thrown on
-  down the jet, widens by a tenth of how far the jet carries it, and after that is the air's.
+  down the jet, widens by a tenth of how far the jet carries it, and after that is the air's. (Since 0.9.0 the
+  most a frame may lay goes with the frame's length, 48 at sixty frames a second and as many a second however slow
+  the frames: at 48 a frame whatever its length, a small engine at 20 frames a second and 1 km/s laid a puff a metre
+  for puffs no wider, a row of beads.)
 * **One patch takes three and a half seconds of flight**, and then the next is begun: a grid has the same
   number of cells however long the trail in it. When there is no room for one more (nine patches in all,
   explosions' among them), the far end of the trail is let thin away.

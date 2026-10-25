@@ -30,6 +30,7 @@ config is worked out again and every part's drag measured again. The game does n
 | `scorch` | `true` | burn marks |
 | `shadows` | `true` | smoke throws its shadow on what is under it, in sunlight (0.5.0; OpenGL only, as the volume is) |
 | `push` | `true` | ships and engine exhaust push smoke about |
+| `blasts_push` | `false` | (0.9.0) a blast pushes craft, and breaks what it knocks harder than it can take: a tank's blast can split the rocket beside it. It changes the game, so it is off as it comes. See [Shock fronts, debris and burn marks](Shock-fronts-debris-and-burn-marks#a-blast-that-pushes-090-off-as-installed) |
 | `predict` | `true` | (0.5.0) the way each thing moving through smoke is about to go is looked ahead along for half a second, and the smoke in its way split into smaller puffs before it gets there, so that it pushes aside finer smoke |
 | `wakes` | `true` | (0.5.0) what goes through smoke leaves a tunnel in it, drawn at the pixel, sharp at first and filling in again (OpenGL only, as the volume is) |
 | `vortices` | `true` | (0.5.0) the air behind what goes through smoke is left turning and carries the smoke round: eddies turning one way and the other behind blunt things, two sinking tubes behind wings |

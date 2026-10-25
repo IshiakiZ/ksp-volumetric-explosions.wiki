@@ -149,3 +149,14 @@ and on climbs, with the development build's marks through the mod's frame:
   arrays are cleared on a worker as they are put away: in a climb's new patches the library's part 2.7 ms to 1.9 on
   average, the arrays' 0.9 to 0.6.
 * Smooth Running, where it is installed, compiles this mod's lift-off code ahead too (a few seconds into the first flight).
+
+## A big fireball laid over two frames (2026-10-24, the PC)
+
+A crash's worst frames on the PC (Direct3D 11) had the explosions mod's part at 11 to 32 ms, most of it a new blast's
+first step, and most of that its fireball: some 9,700 bits for a fuel tank's (R 19 m), each laid with its own way, reach,
+heat and smoke, 10.2 ms of a 13.7 ms step. Now a fireball of 2,400 bits or more is laid half at its blast and half at the
+patch's next step, the frame after, each bit of that half moved on, cooled and aged by the time between, as if it had been
+laid with the rest (Site.HalfLaid, Aged): the same blast, 6.7 ms and then 6.2. Filmed both ways with every frame from 85 m
+(tools/dev/windows/blastfilm.py, `whole=1` for the old way): no flicker in either, the flash, the bright core two frames
+later and the fireball's growth the same frame for frame, the smoke column the same in character. (The development build's
+`Site.Whole` switches it back, to set the two against each other.)
