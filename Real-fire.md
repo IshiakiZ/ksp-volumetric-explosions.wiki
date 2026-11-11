@@ -107,3 +107,18 @@ The rendering chat researched it (photographs of fuel fireballs, the fire captur
 Films: `dist/progress/fire-day-before-after-2026-10-18.mp4`, `fire-dusk-before-after-...`, `reentry-before-after-...`,
 `fire-before-now-2026-10-18.mp4` (by day, then at dusk). At night (Natural Light's glow from white, the same morning) the
 young fireball's core blooms as a camera's would.
+
+## Embers (0.10.0)
+
+A real fire sends up embers: bits of what is burning, carried up in its hot gas, glowing yellow-orange and dimming to red as
+they cool, gone in a few seconds. A fire on the ground now does too, from a few a second off a small fire to a score off a
+4-tonne blast's pool. They are let go over the flames, up to a little past their edge and up to seven tenths of their
+height, at the speed of the gas licking up and a little either way, then drift on the wind, flutter and fall back as they
+slow, some 1.5 to 4.5 seconds each. They are never drawn smaller than a pixel or two across, as a tenth of a metre a hundred
+metres off would be less than a pixel. None come off a gas's clear flame (liquid hydrogen's), which has nothing solid in it to
+glow, nor in a vacuum. `embers = false` in the settings leaves them out.
+
+Filmed with every frame from 120 m, a 4-tonne fuel blast on the grass (2026-11-03, the PC, OpenGL): by day a sprinkle of
+gold specks round the flames, by night small orange dots in the smoke's foot (the first try, two-fifths as many and smaller,
+showed a few faint dots). No flicker, no jitter. The frame cost the same, 12.2 ms the median and 18.8 the 99th hundredth against 12.1 and 19.5
+before.

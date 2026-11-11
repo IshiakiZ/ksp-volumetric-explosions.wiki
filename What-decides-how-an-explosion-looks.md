@@ -43,3 +43,28 @@ camera following the craft in read as one soft grey lump stamped over and over; 
 `SeaBillows`, 1, draws it as smoke again.)
 
 ![At night, on Duna, on the Mun and in orbit](img/explosions-places.jpg)
+
+## BD Armory's explosions (0.10.0)
+
+With [BD Armory](https://github.com/BrettRyland/BDArmory) installed, its explosions are laid as ours: its shells, rockets,
+missiles and bombs, and the ammunition and fuel tanks that go up in a fight. Each is sized by the high explosive BD Armory
+gives it, in kilograms of TNT. Its sound and its damage stay its own; only the picture and its light are ours. Nothing of BD
+Armory's is needed for this, and without it nothing changes. `bdarmory = false` in the settings leaves its own explosions.
+
+High explosive does not burn in the air round it as fuel does: it goes off all at once, with its oxygen in it, in a flash
+over within a few hundredths of a second for a shell and some tenths for a big bomb. It leaves a ball of hot gas thick
+with soot (TNT has too little oxygen in it to burn all its carbon), dark smoke as soon as it has spread and cooled, and no
+fire left burning. Its ball is 3.6 m across times the cube root of the kilograms: 2.3 m for a 40 mm shell's quarter of a
+kilogram, 16 m for a 500 lb bomb's 89 kg, 36 m for a tonne. What it throws reaches a little less than twice as far. A blast
+with fuel in it too (a missile's warhead going up with the missile) is one blast, its fireball the sum of both.
+
+| What went off | What you get |
+| --- | --- |
+| A small shell in the air (under 1.5 kg of TNT: a 40 mm shell has 0.25) | A flash and a puff of dark grey smoke that hangs where it burst and drifts, as flak's did. Laid cheaply: a few dozen bits, no shock front, no rising heat |
+| A shell on paving | A low grey cloud, little dust |
+| A bomb on the ground | A flash and the shock front bending the picture, a fiery brown crown, then a broad dark-brown cloud of earth with lobes in it, over a low surge of dust rolling out along the ground. Jets of earth thrown up in a fan round the crater, clods falling back out of them, a column standing over the middle |
+| A fuel tank set going by the fire in it | A fuel blast, as a craft's |
+
+A fight sets off dozens a second. Past `bdarmory_most` of them in a second (40 as installed), or more than six in one frame,
+BD Armory's own are left to show until the second is up. A small shell's is laid only where a patch of air already takes
+it or there is room for a patch to spare (see [Limits](Limits)).

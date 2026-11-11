@@ -9,6 +9,7 @@
 * [Real fire](Real-fire)
 * [Shock fronts, debris, burn marks](Shock-fronts-debris-and-burn-marks)
 * [Engines' smoke and flames](Engines-smoke-and-flames)
+* [With BD Armory](BD-Armory)
 * [How it is drawn, and where](How-it-is-drawn)
 * [What it costs](What-it-costs)
 * [What was tested](What-was-tested)

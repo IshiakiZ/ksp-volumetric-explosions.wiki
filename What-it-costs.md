@@ -160,3 +160,16 @@ laid with the rest (Site.HalfLaid, Aged): the same blast, 6.7 ms and then 6.2. F
 (tools/dev/windows/blastfilm.py, `whole=1` for the old way): no flicker in either, the flash, the bright core two frames
 later and the fireball's growth the same frame for frame, the smoke column the same in character. (The development build's
 `Site.Whole` switches it back, to set the two against each other.)
+
+## BD Armory's explosions laid as ours (2026-11-03, the PC)
+
+On OpenGL at 1280 x 720 (an NVIDIA RTX 4080 SUPER), BD Armory's explosions set off beside the pad and filmed with every
+frame (the filming itself takes some of each frame): a 40 mm shell's burst, a 155 mm shell's, a 500 lb bomb's and forty
+small shells in four seconds took about 19 to 22 ms a frame laid as ours, against about 15 ms for the same shots drawn
+BD Armory's own way. On Direct3D 11 the 40 mm burst, the bomb and the fight took 17.6 to 18.2 ms a frame laid as ours,
+filmed the same way. A small shell's burst is laid with a few dozen bits, no shock front and no rising heat, and opens a
+patch of air of its own only where there is one to spare; past `bdarmory_most` a second (40) BD Armory's own show. See
+[What was tested](What-was-tested).
+
+The embers a fire on the ground sends up (0.10.0) cost nothing that showed: a 4-tonne fuel blast's fire timed from 120 m,
+12.2 ms a frame the median and 18.8 the 99th hundredth with them, 12.1 and 19.5 before they were made.

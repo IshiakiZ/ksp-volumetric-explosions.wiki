@@ -14,6 +14,7 @@ The short version is on the repository's front page; these pages are the long on
 
 * [What decides how an explosion looks](What-decides-how-an-explosion-looks): what blew up, why, and where
 * [What the smoke does](What-the-smoke-does)
+* [With BD Armory](BD-Armory): its fire, smoke and nukes drawn as volumes, and the key that flips between those and its own
 * [Real crash smoke](Real-crash-smoke): how real fuel fires and crashes look, from fire science and footage, and what was changed to match
 * [Real fire](Real-fire): how real flames and fireballs look, how films and games draw fire, and how the mod draws it
 * [Shock fronts, debris and burn marks](Shock-fronts-debris-and-burn-marks)

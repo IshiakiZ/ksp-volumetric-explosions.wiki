@@ -553,3 +553,42 @@ started on OpenGL (`-force-glcore`):
   built for Direct3D11, from shaders-windows.bundle)`, a lift-off and climb seen.
 
 Not tested on Windows: other graphics cards; of 0.6, how long the fires on the ground last, other worlds, night.
+
+**BD Armory, 2026-11-03** (0.10.0 as it stood that night, development build; the PC: Windows 11, an NVIDIA RTX 4080
+SUPER, KSP 1.12.5 on OpenGL at 1280 x 720 in a window, in a copy of the game of its own with BD Armory 1.13.1.0 and its
+Harmony, Click Through Blocker and Toolbar Control beside every mod of this family, Scatterer, EVE and TUFX). BD Armory's own
+explosions were set off through it beside the pad, as its shells and warheads set them off, but as effects only (nothing
+damaged), by day under a clear sky, the camera held, and filmed with every frame the game drew
+(`tools/dev/scratch-2026-11-03-pc/bdafilm.py`); the shots were filmed again with `bdarmory` off, to set its own beside ours:
+
+* A 40 mm shell's (0.25 kg of TNT) bursting 12 m over the grass, from 30 m off: a flash and a dark grey puff that hangs
+  where it burst and drifts. (Before its rise was cut it climbed at about a metre a second.)
+* A 155 mm shell's (6.6 kg) 160 m east of the pad, where the game has paving, from 70 m off: a flash and a low grey cloud.
+* A 500 lb bomb's (89 kg) on the grass, from 170 m and 90 m off: the flash, the shock front bending the picture, a fiery
+  brown crown, then a broad dark-brown cloud of earth with lobes in it over a low surge of dust along the ground. (Before the ground it throws was made, it was a tan dome; then, with its jets too steep and too thin and the grid
+  cutting what stood more than some 18 m from the rest, a dome and then a ball.)
+* A fight, forty shells of 0.1 to 0.25 kg in four seconds over a patch 80 m across, from 110 m off: grey puffs, each
+  where it burst.
+* BD Armory's own, the same moments: yellow balls with no smoke.
+* Every one was caught: 43 of 43 (41 of them small shells'), none left to BD Armory, the most a second never reached.
+* The motion tool on every film: no flicker, no jitter; the only jumps were the bursts themselves.
+* What a frame took, filmed (the filming itself takes some of it): about 19 to 22 ms with ours, about 15 ms with BD
+  Armory's own in the same shots. (Smoke left from the shots before had added more until each was filmed from a quickload.)
+
+**On Direct3D** (the same copy, started again on the game's own Direct3D 11; `smoke is drawn as a volume (by the shaders
+built for Direct3D11, from shaders-windows.bundle)` in the log): the 40 mm burst, the bomb and the fight filmed again.
+Every one caught, 42 of 42 (41 small), none left to BD Armory. The 40 mm: a flash with white sparks, then the dark grey
+puff thinning as it drifts. The bomb: a white-hot flash on the ground, the shock front's ring bending the sky, a tan surge
+along the ground, the dark column rising out of it and then the brown cloud of earth with lobes in it. The fight: grey
+puffs in the air and on the ground running together into a low grey bank, their shadows on the grass. The motion tool:
+no flicker; the only jump the burst (one film's other jumps were the sky clearing, Natural Weather's overcast going to the
+clear sky the film asks for, filmed again once it had); in the bomb's first second some back and forth high in the middle
+of the picture, the shock front's ring passing through the sky; no other jitter. A frame 17.6 to 18.2 ms, filmed.
+
+Not tested with BD Armory: a real battle, with craft shooting at one another and parts destroyed; its missiles' warheads
+going up with the missile; ammunition and fuel tanks it sets off; past the most a second; at night, over water, on other
+worlds.
+
+**Embers, 2026-11-03** (the same copy of the game and the same night): a 4-tonne fuel blast on the grass filmed with
+every frame from 120 m, by day and with the sun 8 degrees under the horizon (`tools/dev/windows/firelook.py`): see
+[Real fire](Real-fire#embers-0100).

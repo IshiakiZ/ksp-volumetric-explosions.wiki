@@ -84,3 +84,11 @@
   its particles carry, which is coarser than real flames; the tongues and folds are the shader's.
 * A burn mark is also thrown onto anything standing in it that faces the same way as the ground (the
   foot of a landing leg, say).
+* **BD Armory** (0.10.0). Only its pooled explosions are laid as ours: its shells', rockets', missiles' and bombs'
+  warheads, ammunition going up and the fuel tanks it sets off (the rest of its effects have a page of their own:
+  [With BD Armory](BD-Armory)). Past `bdarmory_most` of them in a second, or more than six in one frame,
+  BD Armory's own show. A small shell's burst (under 1.5 kg of TNT) is laid only where a patch of air already takes it
+  or there is room for a patch to spare (nine at once, the explosions' and the engines' trails together), so in a
+  fight that has filled them the rest of the small bursts are BD Armory's own. Its explosions are found by name in its
+  code: a BD Armory that renames what is read is left as it is, with a line in the log saying so. Tried with BD Armory
+  1.13.1.0 only, on Windows (OpenGL and Direct3D 11). The bang is BD Armory's own, not this mod's.

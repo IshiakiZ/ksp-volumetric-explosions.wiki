@@ -49,6 +49,13 @@ see [Installing](Installing).
   half a minute for 400 kg, a minute and a half for four tonnes, three minutes at most (it was half a minute at
   most), in a pool under the smoke and, by day, in patches round about it that are seen from the first seconds;
   spills that overlap burn as one pool.
+* **BD Armory's explosions** (0.10.0). With BD Armory installed, its shells, rockets, missiles and bombs, and the
+  ammunition and fuel that go up in a fight, are laid as this mod's, each sized by the high explosive BD Armory gives it:
+  a flash over in a moment and dark smoke at once, with no fire left. A small shell's puff hangs where it burst and
+  drifts; a bomb on the ground throws jets of earth out of its crater and leaves a broad brown cloud over a low surge of
+  dust. Its sound and its damage stay its own. See [BD Armory's explosions](What-decides-how-an-explosion-looks#bd-armorys-explosions-0100).
+* **Embers** (0.10.0). A fire on the ground sends up glowing bits carried up in its heat, which drift on the wind, dim
+  and go out.
 * **Its air takes more than explosions** (since 0.4.0). Another mod can feed it the smoke and the flames of
   rocket engines: see [engines' smoke and flames](Engines-smoke-and-flames).
   By itself the mod does nothing with engines. Since 0.6.0 an engine's flame is as bright as a rocket's is: a
@@ -63,8 +70,8 @@ see [Installing](Installing).
 ## Settings
 
 In `GameData/VolumetricExplosions/PluginData/settings.cfg`. The ones most worth knowing: `quality` (0.2 light to 3
-heavy), `size`, `smoke` (how long it hangs), `wind`, and `enabled = false` to have the stock explosions
-back. [All of them](Settings).
+heavy), `size`, `smoke` (how long it hangs), `wind`, `bdarmory = false` to leave BD Armory's explosions its own
+(0.10.0), and `enabled = false` to have the stock explosions back. [All of them](Settings).
 
 ## Where it works
 
@@ -72,7 +79,7 @@ back. [All of them](Settings).
 | --- | --- |
 | Mac | Made and tested here (KSP 1.12.5, OpenGL). |
 | Linux | The game runs on OpenGL there too, so it should work the same. **Never run.** |
-| Windows | Tried on Windows 11 (KSP 1.12.5 on its own Direct3D 11): the smoke is drawn as a volume there too, by the same shaders compiled for Direct3D (`PluginData/shaders-windows.bundle`). A rocket crashed by the pad drew its fire and smoke as a volume, the right way up, burn marks on the ground and the shock front's bending; two fires side by side drew their smoke mingled, with no seam; engines' flames and smoke (Engine Flames, Rocket Smoke) drew into it; the mod's library made the grids the same as the C# to the last place, both the one built on Windows (`vfxgrid.dll`, Microsoft's compiler) and the one a Mac makes with Zig; at night the fire lit what stood round it and the pad's floodlights lit the smoke. 165 frames a second without smoke, 141 with a 4-tonne fuel fire in view (an NVIDIA GeForce RTX 4080 SUPER at 1280 x 720). Started with `-force-glcore` (OpenGL) the volume is drawn too. Then the smoke's own shadow on the ground (there with shadows on, gone with them off), and other worlds: the Mun (no smoke: a ball of fire flying apart, the dust ringing out and dropping back, a burn mark), Duna (a wide, thin cloud with red dust; fuel alone only a cold white cloud), Eve (a tight fireball, a column of smoke and a fire burning on), Laythe, and in orbit (a ball of fire that swells and thins away in seconds). All of that with 0.5.0. Then 0.6.3 (2026-10-11, by day, its shaders built for Direct3D again that day): engines' bright flames and their smoke out of the pad's trench (Engine Flames, Rocket Smoke; liquid engines and solid boosters); rockets let fall by the pad: the flash, a ball of fire with flames in brown smoke, the cloud's shadow on the grass, earth thrown up in a ring, a scorched scar, and fires left burning on the ground; each as on OpenGL on the same computer; a launch and a fall again with TUFX taken out (the game then draws straight to the screen), and a launch on the release builds. Not looked at there in 0.6: how long the fires on the ground last, other worlds, night. |
+| Windows | Tried on Windows 11 (KSP 1.12.5 on its own Direct3D 11): the smoke is drawn as a volume there too, by the same shaders compiled for Direct3D (`PluginData/shaders-windows.bundle`). A rocket crashed by the pad drew its fire and smoke as a volume, the right way up, burn marks on the ground and the shock front's bending; two fires side by side drew their smoke mingled, with no seam; engines' flames and smoke (Engine Flames, Rocket Smoke) drew into it; the mod's library made the grids the same as the C# to the last place, both the one built on Windows (`vfxgrid.dll`, Microsoft's compiler) and the one a Mac makes with Zig; at night the fire lit what stood round it and the pad's floodlights lit the smoke. 165 frames a second without smoke, 141 with a 4-tonne fuel fire in view (an NVIDIA GeForce RTX 4080 SUPER at 1280 x 720). Started with `-force-glcore` (OpenGL) the volume is drawn too. Then the smoke's own shadow on the ground (there with shadows on, gone with them off), and other worlds: the Mun (no smoke: a ball of fire flying apart, the dust ringing out and dropping back, a burn mark), Duna (a wide, thin cloud with red dust; fuel alone only a cold white cloud), Eve (a tight fireball, a column of smoke and a fire burning on), Laythe, and in orbit (a ball of fire that swells and thins away in seconds). All of that with 0.5.0. Then 0.6.3 (2026-10-11, by day, its shaders built for Direct3D again that day): engines' bright flames and their smoke out of the pad's trench (Engine Flames, Rocket Smoke; liquid engines and solid boosters); rockets let fall by the pad: the flash, a ball of fire with flames in brown smoke, the cloud's shadow on the grass, earth thrown up in a ring, a scorched scar, and fires left burning on the ground; each as on OpenGL on the same computer; a launch and a fall again with TUFX taken out (the game then draws straight to the screen), and a launch on the release builds. Not looked at there in 0.6: how long the fires on the ground last, other worlds, night. Then 0.10.0 (2026-11-03, in a copy of the game with BD Armory 1.13.1.0): BD Armory's shells and bombs set off beside the pad, every one laid as this mod's and filmed with every frame, on OpenGL and on Direct3D 11, and the embers off a fire on the ground by day and at night, on OpenGL ([What was tested](What-was-tested)). |
 
 What it costs: on an Apple M5 Pro at 1280 x 720, a 4-tonne fuel fire filling half the view took the game
 from 79 frames a second to 56 in its first seconds and 70 to 75 once it was smoke.
