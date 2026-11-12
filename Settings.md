@@ -35,8 +35,6 @@ config is worked out again and every part's drag measured again. The game does n
 | `bend` *Advanced* | `1.0` | how strongly a shock front bends the picture and jolts the camera, 0 to 2 |
 | `shake` | `true` | `false`: a shock front reaching the camera leaves the camera alone |
 | `sound_travels` | `true` | the bang is heard when its sound gets to the camera (a second for every 340 metres at sea level on Kerbin), as the shock front does. `false`: on the instant, as the game has it |
-| `own_bang` *Advanced* | `true` | (0.8.0) the bang made from the blast itself: a crack close by, a boom and a long rumble far off, as big as what went off; `false`: the game's own two recordings |
-| `recorded` *Advanced* | `true` | (0.9.0) recordings of real blasts and fires heard in it, where the download has them; `false`: the roar made by the mod alone |
 | `scorch` | `true` | burn marks |
 | `shadows` | `true` | smoke throws its shadow on what is under it, in sunlight (0.5.0; OpenGL only, as the volume is) |
 | `shaded` *Advanced* | `true` | (0.8.0) what stands in the sun (the craft, the tower, buildings, the ground) throws its shadow into the smoke nearest the camera |

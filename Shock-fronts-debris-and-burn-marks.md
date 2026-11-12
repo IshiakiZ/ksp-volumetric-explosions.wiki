@@ -22,33 +22,11 @@ the settings turns it off. Measured on 2026-10-08: blasts 25, 311, 600 and 1727 
 their sound started 0.08, 0.93, 1.77 and 5.12 seconds after the flash. What it sounds like has not been
 listened to: the Mac it was made on had its sound off.
 
-**Its own bang** (since 0.8.0). The game's bang is two recordings, the same for every blast at every distance. A real one
-is made by what went off and changed by the way to the ear: close by, a crack, the pressure jumping at the front and falling
-back over a few milliseconds (a Friedlander wave, longer as the cube root of the charge: a few milliseconds for kilograms,
-tens for tonnes) and its reflection off the ground arriving with it; then the roar of a fuel blast's fire as it burns, and
-the bang coming back off the ground, hills and buildings for seconds, later and lower each time. The air takes the high
-notes off with distance (tens of decibels a kilometre at a few kilohertz, next to nothing at a hundred hertz): from a
-kilometre off a blast is a thump, from several a deep boom and a long rumble. So each blast's sound is made for it on
-another thread when it goes off, from its charge (a tenth of the propellant that burns, as for liquid propellants going
-off on a pad), the camera's distance and whether it was near the ground: the pulse and its reflection, a deep roar with
-the fire's crackle in it as long as its fire burns, three to six echoes, all of it through the low-pass the air leaves at
-that distance, and its loudest moments held down as a microphone near a blast is overloaded (a soft limit); and played from
-where the blast was when its sound reaches the camera, started on the sound's own clock so that it begins when the sound
-arrives and not up to a frame after. As loud as it may be up to a distance that grows as the cube root of the charge
-(175 m for 200 kg of TNT, 300 m for a tonne) and falling as one over the distance beyond, as a blast wave's pressure does;
-small blasts are quieter than large ones, where the game's two recordings are the same for all. Made once for each class
-of charge (a factor of two) and distance (half an octave), and kept. `own_bang = false` in the settings gives the game's
-two recordings back, and they are played wherever a blast's own is not ready in time (nearer than 20 m, where the sound
-is due at once).
-
-Recorded from the game's own sound (2026-10-18; the sound-recording mode of AI Bridge's recorder, 200 kg of TNT's worth at
-300 m and 1500 m): it starts 0.94 s after the flash at 300 m (sound takes 0.89 s; the game's own 0.90 s) and 4.5 s at
-1500 m; from 300 m to 1500 m it falls 13.9 dB (one over the distance: 14). The first version was as loud at 1500 m as at
-300 m (the speaker's own fall-off with distance did not act on it: its loudness is now set by the mod) and, as heard, some
-10 dB under the game's recordings at the same distance (one crack and a bass too deep for small speakers); a copy of its
-making in Python, checked against the recording within a decibel, set the roar and the limit that bring it level with the
-game's, and recorded again: momentary loudness (BS.1770, 400 ms) at its loudest -29.9 LUFS at 300 m against the game's
--31.1, and -42.7 at 1500 m against -43.0, still the sharper at its start (its peak 7 dB over the game's).
+**No sound of its own** (since 0.11.0). From 0.8.0 to 0.10.0 the mod made each blast's bang itself (a crack close by, a
+boom and a long rumble far off, sized by what went off) and played it in place of the game's two recordings, with an
+`own_bang` setting, and where a download had them, recordings of real blasts and a fire's roar (`recorded`). All of that is
+taken out: the bang is the game's own again, held back until its sound arrives as above, and the two settings are gone (a
+line for either left in an older `settings.cfg` is ignored).
 
 **The ring of dust** (since 0.8.0). Behind a blast's front the air rushes outwards for a moment (the blast wind: some 15 m/s
 where the front squeezes the air by a hundredth of an atmosphere, more nearer in), and over bare ground it lifts the loose

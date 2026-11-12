@@ -592,3 +592,10 @@ worlds.
 **Embers, 2026-11-03** (the same copy of the game and the same night): a 4-tonne fuel blast on the grass filmed with
 every frame from 120 m, by day and with the sun 8 degrees under the horizon (`tools/dev/windows/firelook.py`): see
 [Real fire](Real-fire#embers-0100).
+
+**No sound of its own, 2026-11-11** (0.11.0, development build; the same PC, OpenGL): fuel blasts on the grass 90, 361 and
+1561 m from the camera with the game's sound recorded (`tools/dev/scratch-2026-11-11-pc/vesound.py`). The game's own bang
+was started 0.28, 1.10 and 4.61 s after the flash (sound takes 0.26, 1.06 and 4.59 s), and the recording's loudest tenth
+of a second fell there each time, at -12.0, -12.7 and -17.0 dBFS. A blast filmed with every frame from 85 m
+(`tools/dev/windows/blastfilm.py`): no flicker; the one jump the motion tool names is the flash itself. No exception from
+the mod in the game's log. Not listened to by ear.
