@@ -19,6 +19,20 @@ again whenever a shader changes.
 The bundles hold this mod's own shader text and Unity's description of how a shader is laid out in a file
 (which every bundle made by Unity carries); nothing of the game's own shader is left in them.
 
+**The simulated air's programs** (0.13.0) are written as compute programs over volumes
+(`src/VolumetricExplosions/Fluid/Kernels/shaders`), each turned into a pixel program by `kgen.py` beside them. They are
+packed into one bundle, `Shaders/kernels-windows.bundle` (the build copies it into `PluginData`), on Windows, by
+`python -I src/VolumetricExplosions/Fluid/Kernels/pack.py <KSP folder>`. Like the shaders it needs a copy of the game
+to read a shader's pattern from, and it only reads that copy. It compiles with Windows' own compiler
+(`d3dcompiler_47.dll`) and packs with `tools/shaderpack/make_bundle.py` and `tools/unityshaders`; neither Visual Studio
+nor the Unity editor is needed. Each program compiled is kept by its source in a temporary folder, so only what changed
+is compiled again; the picture pass alone takes some minutes (about eight on the computer the mod is made on).
+Whoever changes a program packs the bundle again and commits it with the source. There is no OpenGL version.
+
+The light tables of BD Armory's missile and rocket trails (`PluginData/tube_light.bin` and `tube_light_soot.bin`) are
+made by tools that are not in this repository, and the tables are not kept in it either. Without them those trails are
+drawn by the particle engine.
+
 This repository is made from a workspace that holds this mod beside others; changes arrive here from there.
 The development build spoken of above, and the commands whose names begin `dev_`, belong to that workspace
 and are not in this repository. Here `./build.sh` builds and installs the mod (`./build.sh fx` is the same

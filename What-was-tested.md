@@ -599,3 +599,54 @@ was started 0.28, 1.10 and 4.61 s after the flash (sound takes 0.26, 1.06 and 4.
 of a second fell there each time, at -12.0, -12.7 and -17.0 dBFS. A blast filmed with every frame from 85 m
 (`tools/dev/windows/blastfilm.py`): no flicker; the one jump the motion tool names is the flash itself. No exception from
 the mod in the game's log. Not listened to by ear.
+
+**Time warp, and fires where there is no oxygen, 2026-11-30** (development builds, this PC, Direct3D; the code before and
+after by turns in the same running game, or the same build with the smoke's clock as it was; every frame filmed;
+`warpfilm.py`, `warpmore.py` and `dunatry.py` in `tools/dev/scratch-2026-11-30-pc`). The PC was short of memory that day,
+so what a frame took is left out but where two were timed by turns:
+
+* **1,800 kg of fuel with its oxidiser (four tonnes in all) by day, warped on rails from six seconds after the blast.** At 5 and 10 times the smoke
+  climbs, leans and drifts away as the fire feeds it; as it was, it all but stood still. At 50 times 7,533 particles were
+  left after some 40 s of the game's time, 16 after some 95 s and none after some 150 s, with the fire burnt out and its
+  mark on the ground; as it was, 12,146 were still there after some 250 s. The mod's own work fell from about 3 ms of a
+  frame to 0.1 to 0.4 ms once the smoke was gone (2.4 to 5.4 ms as it was). At 1,000 times it was gone by the first look.
+* **A nuclear blast of 20 kilotons**: at 10 times its age agreed with the game's clock (80 s: its cap 3.4 km up and 2 km
+  wide), and at 50 times too (282 s: 5.7 km up, 3.8 km wide), rising as a mushroom.
+* **In orbit**, 10 times: the fireball stays with the craft, grows and is gone within a second, as without warp.
+* The motion tool: no flicker but a faint one at 50 times, where smoke moves some 2.5 s of the game's time a frame
+  (looked at frame by frame: its shape is kept), one in the blast's first second at 10, and one in orbit (not looked at
+  frame by frame).
+* **Duna.** A whole Kerbal X dropped from 800 m, the code before and after: before, a pool went on burning under black
+  smoke until the film ended, some 20 s later; after, smoke and nothing alight on the ground. The same rocket dropped on
+  Kerbin (from 150 m) left a large fire and thick black smoke, as before.
+
+Not tried: a wreck and its pieces on rails (the game gives only physics warp while pieces are near a craft that moves);
+warp over water; more than 1,000 times with a nuclear cloud; Eve and Jool for the fires.
+
+**The simulated air, 2026-11-24 to 2026-12-06** (0.13.0 as it was built up, development builds; the PC: Windows 11, the
+game's Direct3D 11, an NVIDIA RTX 4080 SUPER, 1280 x 720; at `high` unless said; each flight flown and measured by a
+test harness, most beside a control flight of the code before or of the particles):
+
+* **Launches** of a Kerbal X and a Dynawing off the pad, by day and at night, and a Dynawing's climb from the pad to
+  136 km: the pad's steam boils off and climbs as one warm body, the trench's smoke runs out along the ground, and the
+  trail is left in windows along the way. With a rocket held on its clamps for 5 s, the trench's smoke fans out from
+  both ends and billows up where it slows, to about 40 m by 8 s. Before the last change of 2026-12-06 it lay along the
+  ground as two long tubes, under about 25 m. The launch cloud on the runway is a little too dark and grey.
+* **Pad fires and crashes:** a rocket blown up on its pad, a fuel fire on the pad, rockets crashed by the pad, each
+  burning as one fire under black smoke. A pad fire's flame is narrow for its pool: about 4 m wide on a pool of 29 m.
+* **Buildings:** a building of the space centre, and mission control, brought down: their dust driven out along the
+  ground round their foot.
+* **Duna:** a crash there: no fire, the cloud grey, the ring of dust flat on the ground.
+* **BD Armory 1.13.1.0:** burning parts and their soot, a holed tank's spray, missiles and their launch clouds, flares,
+  smoke screens, guns, hits, and a 1.5 kiloton nuke on the ground and in the air. In the last flight with the release's
+  settings (2026-12-06) the ground burst's cloud stood about 1.1 km high at 60 s, 2.0 km at 120 s and 2.5 km at
+  175 s.
+* **The levels:** launches at `lowest`, `low` and `medium` on the same card made slower by drawing every pass several
+  times over (frame rates on [What it costs](What-it-costs)).
+
+Not tried: a laptop or any other graphics card (slower cards only made up, this one drawing each of the air's passes
+several times over); below `high`, a burning BD Armory part and a smoke screen at `lowest` and `medium`, and a nuclear
+burst in the air at any level but `high` (the launch, a rocket blown up on its pad, a ground burst and missiles were flown
+at every level, and a burning part and a smoke screen at `low`); time warp with the air; a flight longer than 215 s; a
+second launch in one flight. On OpenGL the particles make everything, as in
+0.12.0, untried since.

@@ -1,5 +1,9 @@
 # Shock fronts debris and burn marks
 
+Shock fronts, flying pieces, sparks and burn marks are drawn by the particle engine, with or without the simulated air
+(0.13.0: [The simulated air](The-simulated-air)). What this page says of the smoke and fire round them is the
+particle engine's.
+
 ## The shock front
 
 A blast in air sends out a shock front: a shell of squeezed air that leaves the fireball faster than
@@ -136,5 +140,6 @@ in git). The first bake, seen at 18:46, had a char too black and even with a bub
 from above: the char's edge was broken into fingers reaching outward instead, and the tongues made stronger and more streaked.
 
 The mark is not a sheet laid on the ground. It is thrown onto whatever is there, pixel by pixel, so it
-follows ramps, steps and roofs exactly and cannot float over a slope or sink into one. (That is on OpenGL;
-see [How it is drawn](How-it-is-drawn). Elsewhere it is a sheet dropped onto the ground from above, which cuts corners.)
+follows ramps, steps and roofs exactly and cannot float over a slope or sink into one. (That is on OpenGL, and on
+Direct3D from the shaders built for it; see [How it is drawn](How-it-is-drawn). Where the shader cannot be had it is a
+sheet dropped onto the ground from above, which cuts corners.)

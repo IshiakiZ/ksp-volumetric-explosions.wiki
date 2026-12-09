@@ -11,7 +11,12 @@ Nothing of BD Armory is in this mod: it finds BD Armory's effects as the game ru
 Armory's. Without BD Armory this part of the mod does nothing. (It was made from 2026-11-04 as a mod of its own, Volumetric
 Armory, and never released as one.)
 
+Since 0.13.0, where the simulated air runs ([The simulated air](The-simulated-air)), most of BD Armory's fire and smoke
+is worked out in it: see [With the simulated air](#with-the-simulated-air-0130) below.
+
 ## What is drawn, and what is left
+
+This table is as the particle engine draws them, where the simulated air does not run.
 
 | BD Armory's | Drawn as | Left as BD Armory's own |
 | --- | --- | --- |
@@ -36,6 +41,33 @@ Wherever the air cannot take something (no room, no air, under water), BD Armory
 look is changed: BD Armory's fires still burn, its smoke screens still blind its sensors, and its settings are left as
 they are.
 
+## With the simulated air (0.13.0)
+
+Where the simulated air runs, BD Armory's smoke is worked out in its windows where one holds the place, and elsewhere
+laid along the way as smooth-edged ropes and puffs of smoke, lit from a table of light:
+
+| BD Armory's | In the simulated air | Still the particle engine's |
+| --- | --- | --- |
+| Explosions | Each as this mod's own blast, as any other | A small shell's burst (under 1.5 kg of explosive) |
+| A nuke | Its fireball, its cloud, its stem and its skirt of dust, in a chain of windows that follow its top | Its flash: its light, its blast wave's ring and the cloud of condensation the front leaves for a moment. A second nuke within ten minutes of the first; one where the air is thinner than 0.02 atmospheres, in space or under water |
+| A burning part | Where a window holds it, flame and soot, as a wreck's fire; on a craft standing still, its soot as a column of ropes rising by a plume's laws (where the column cannot be laid, a small window on the ground under it, where it burns as a wreck's fire does); on a craft that moves, its soot trailed as a rope | Its flame, where no window holds it |
+| A holed tank's spray | Where it goes through the air fast enough to break into a mist (from 20 m/s), a white trail that fades as the droplets dry | |
+| A missile's or a rocket's motor | Its launch cloud, in a small window on the ground under it, and its trail, as a solid motor's smoke | Its flame |
+| A gun's smoke | Out of the muzzle, as much as its rounds' propellant makes | |
+| A hit | Its puff of smoke | Its sparks, this mod's own |
+| A flare | Its white trail | Its glow and light |
+| A smoke screen | Its cloud: one soft cloud, not yet a wall to the ground | |
+| Chaff | | Its pale puff of glittering fibres, this mod's own |
+
+Slower than 20 m/s through the air a holed tank's spray is a stream that falls: BD Armory's own. The small windows (a
+missile's launch cloud, a smoke screen, a burning part's fire where its column cannot be laid) are made only within 3 km
+of the camera, three at most at once, and at `medium` and `high` only: at `low` and `lowest` a missile has no launch cloud
+and a smoke screen is the particle engine's. The trails laid outside the windows need the two light tables,
+`PluginData/tube_light.bin` (white smoke's) and `tube_light_soot.bin` (a burning part's soot); without them the particle
+engine draws those trails. The tables are read as a flight loads, only where BD Armory is installed. With
+`volume = false` a nuke is left as BD Armory draws it, even with the air. Alt-B flips between all of these and BD
+Armory's own, as before.
+
 ## Settings
 
 In `GameData/VolumetricExplosions/PluginData/settings.cfg`, and on the mod's page in Keystone's window where
@@ -54,3 +86,5 @@ In `GameData/VolumetricExplosions/PluginData/settings.cfg`, and on the mod's pag
 ## Tried
 
 Windows 11 on Direct3D 11, with BD Armory 1.13.1.0: made, tried and filmed; its first parts on OpenGL there too.
+0.13.0's simulated air with BD Armory 1.13.1.0, on Direct3D 11 at `high` only, on development builds: burning parts and
+their soot, leaks, missiles and their launch clouds, flares, smoke screens, guns, hits and nukes. Not tried below `high`.

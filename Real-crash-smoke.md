@@ -1,5 +1,9 @@
 # Real crash smoke, and what the mod does about it
 
+(What this page says the mod does is the particle engine's. From 0.13.0, where the game draws with Direct3D 11, a
+crash's fire and smoke are worked out as moving air instead: see [The simulated air](The-simulated-air). What it says
+of real fires and crashes holds for both.)
+
 Written for 0.5.0 (2026-10-09), after a film of crashes with Fragmentation, of which the user said: "I feel like
 the smoke isn't super realistic with how it appears from the rocket", and "there are some issues with smoke
 layering, like what gets rendered over what... lighter smoke over darker smoke when it's behind the darker smoke."

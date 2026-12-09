@@ -1,5 +1,9 @@
 # What decides how an explosion looks
 
+Both of the mod's engines start from the same reading of what blew up, why and where. Where the simulated air runs
+(0.13.0, Direct3D 11), it makes the fire and smoke from that reading ([The simulated air](The-simulated-air)); the
+pictures on this page and what it says of particles and patches are the particle engine's.
+
 **What blew up.** The mod notes what was in each part in the moment before the game destroys it.
 
 | In the part | What you get |
@@ -35,7 +39,7 @@ cross-section: through the middle of a cloud R across, a column of 3A / (2 pi R2
 tonne let go is a white ball, solid for its first seconds and thinning with the square of its size as it spreads, gone in
 some twenty seconds; ten tonnes in some forty. (Real vented propellant in orbit is seen for that long: a Space Shuttle's
 water dump was photographed 2.5 km long, Pike 1990.) With no oxygen in the air, fuel without its own oxidiser
-does not burn. Dust takes the colour of the ground of that body and biome. At night the smoke is lit
+does not burn, and nothing burns on there (see below). Dust takes the colour of the ground of that body and biome. At night the smoke is lit
 only by its own fire. On water there is spray and mist, and under water no fire. A cloud started by a blast at the
 sea's surface is water thrown up, not smoke: it is cut into billows half as deep as smoke's, and its lumps shade one
 another half as much, so a splash reads as bright, finely grained spray. (Cut as smoke is, a big splash seen from the
@@ -43,6 +47,21 @@ camera following the craft in read as one soft grey lump stamped over and over; 
 `SeaBillows`, 1, draws it as smoke again.)
 
 ![At night, on Duna, on the Mun and in orbit](img/explosions-places.jpg)
+
+**Where the air has no oxygen in it** (Duna, Eve, Jool), since 0.13.0 (a player
+[saw parts burn on Duna](https://github.com/IshiakiZ/ksp-volumetric-explosions/issues/6) as if there were air to burn in):
+
+| | |
+| --- | --- |
+| Fuel and oxidiser that go up together | their fireball, as before: they burn each other |
+| What they leave burning on the ground | out in one to five seconds, as soon as the oxidiser spilt with the fuel is gone (half a second times the fourth root of the kilograms spilt). It was up to three minutes, as on Kerbin |
+| Burning chunks and burning pieces of wreckage | only from solid propellant, which has its oxygen in it |
+| A part with nothing in it to burn | no small fireball |
+| A part that overheats | no fire below 600 m/s, more above it, all of it from 2,000 m/s: at such speeds it is the air itself that glows. Its sparks, hot metal thrown off, as before |
+
+In a vacuum all this is as it was. In the simulated air nothing burns there but a blast's own propellant either: a
+kerosene blast's burning pieces burn for a second to three on the oxidiser they carry away, solid propellant burns on,
+and no fire is left on the ground.
 
 ## BD Armory's explosions (0.10.0)
 
@@ -67,4 +86,5 @@ with fuel in it too (a missile's warhead going up with the missile) is one blast
 
 A fight sets off dozens a second. Past `bdarmory_most` of them in a second (40 as installed), or more than six in one frame,
 BD Armory's own are left to show until the second is up. A small shell's is laid only where a patch of air already takes
-it or there is room for a patch to spare (see [Limits](Limits)).
+it or there is room for a patch to spare (see [Limits](Limits)). Where the simulated air runs, a small shell's burst
+stays the particle engine's; bigger ones go to the air as any other blast does.

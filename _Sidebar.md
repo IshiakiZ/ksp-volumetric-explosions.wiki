@@ -3,6 +3,7 @@
 * [The long description](The-long-description)
 * [Installing](Installing)
 * [Settings](Settings)
+* [The simulated air](The-simulated-air)
 * [What decides the look](What-decides-how-an-explosion-looks)
 * [What the smoke does](What-the-smoke-does)
 * [Real crash smoke](Real-crash-smoke)

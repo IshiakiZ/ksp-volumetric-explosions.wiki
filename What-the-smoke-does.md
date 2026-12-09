@@ -1,5 +1,12 @@
 # What the smoke does
 
+This page is about the particle engine's smoke. From 0.13.0, where the game draws with Direct3D 11, the fire and smoke
+are worked out as moving air instead ([The simulated air](The-simulated-air)): it rises on its own heat, is mixed
+by eddies, is carried by the wind, lies on the ground and goes round buildings because the air does, not by the rules
+below; craft
+are not solid to it, and the particles' wakes and vortices are not in it. Where the air does not run, all of this page
+holds.
+
 * It rises as a bubble of hot gas that rolls over itself (which is what makes a mushroom), draws a stem
   up after it, slows, and then drifts.
 * **A fuel fireball turns to smoke from the outside in** (0.5.0). For its first second or so it is luminous
@@ -58,6 +65,16 @@
   ground, and by night that shows: see [Limits](Limits)).
 
 ![A 4-tonne and a 400 kg blast beside the pad, before and in 0.6.2, each picture in a scene of its own loaded afresh, in still air, from 150 m. By day the old fire is one small blob under the smoke and is out by 30 s (10 s for 400 kg); the new one burns round about the pool too and goes on for a minute and a half (half a minute). By night the old fire has left a dead grey column by 40 s; the new one still burns under it and lights it](img/explosions-fires-burn-on.jpg)
+* **Under time warp it goes on at the game's own pace** (0.13.0;
+  [asked for by a player](https://github.com/IshiakiZ/ksp-volumetric-explosions/issues/6) whose smoke hung frozen
+  for hours of warp). On rails the game's clock runs up to 100,000 times as fast as the one the smoke went by. Now
+  each frame's time is taken in two parts: a step of up to a fifth of a second, worked out as ever, and all the rest
+  in one go, each puff taken straight to where its rise, its drag, the wind, its growth and its fading bring it, or
+  let go if it would be gone by then. So a skip of hours costs no more than one of seconds, and as the smoke goes,
+  its cost goes with it. Fires and pools burn out by the same clock, burning pieces burn out and cool by it, and a
+  nuclear cloud climbs and spreads by it. Physics warp was never wrong: it speeds up the smoke's clock too. The
+  simulated air keeps the game's clock as well: under physics warp it takes longer steps, and on rails what burns and
+  how long its windows are kept go by the game's clock. It has not yet been flown under warp.
 * It leans and drifts on a wind, when there is one, and mostly there is none. The game has no wind, so
   one is made up for each place and half hour (setting `breeze`): nine times in ten the air is still, and
   smoke goes straight up on its own heat and hangs where it is; otherwise it is most often a light air or a

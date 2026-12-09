@@ -1,10 +1,17 @@
 # How it is drawn, and where
 
-The mod's shaders (the smoke, the one that puts it on the screen, its shadow, the burn mark and the shock
+**Since 0.13.0**, where the game draws with Direct3D 11, the fire and smoke are worked out as moving air on the
+graphics card and drawn by the air's own programs (`PluginData/kernels-windows.bundle`), every window in one pass: see
+[The simulated air](The-simulated-air). This page is about the particle engine, which draws everything on OpenGL and
+on a card too slow for the air, and beside the air draws a blast's sparks, pieces, shock front and burn marks.
+
+The particle engine's shaders (the smoke, the one that puts it on the screen, its shadow, the burn mark and the shock
 front) are OpenGL text, packed into bundles without the Unity editor (see `tools/shaderpack`).
 
 * **Mac and Linux:** the game runs on OpenGL: smoke is drawn as a volume, burn marks are thrown onto the
-  ground, and shock fronts bend the picture. (Made and tested on a Mac only.)
+  ground, and shock fronts bend the picture. (Made and tested on a Mac only, up to 0.9.0. The OpenGL bundles are
+  those of 2026-10-26: the shaders' changes since have not been packed for OpenGL, where 0.10.0 to 0.13.0 are
+  untried.)
 * **Windows:** the game runs on Direct3D 11 by default, which needs the shaders compiled. The same shaders,
   turned into HLSL and compiled with Windows' own compiler without the Unity editor
   (`tools/unityshaders/windows.py`), are in `PluginData/shaders-windows.bundle`, and the mod uses them
@@ -19,7 +26,8 @@ front) are OpenGL text, packed into bundles without the Unity editor (see `tools
   [What was tested](What-was-tested)). Not yet looked at there: the shadow by itself.
   Without the bundle (an older copy of the mod) the same simulation is drawn as thousands of soft sprites
   instead, each lit from the same 3D grid, burn marks are flat sheets, and a shock front is a faint white
-  ring.
+  ring. From 0.13.0 the simulated air takes the fire and smoke on Direct3D 11; these shaders draw what it leaves
+  to the particles.
 
 The smoke is drawn with half as many pixels each way as the screen and then enlarged (`half` in the
 settings). Enlarged plainly it would smear over the outline of anything standing in it, so each small pixel
@@ -97,12 +105,13 @@ over could have hidden, and until that comes to `thin` 255ths of what is behind 
 is passed over; from there on everything counts as before, and flame always does. `thin = 0` walks all of it.
 
 The game's log says which is in use: `[VolumetricExplosions] smoke is drawn as a volume`, or
-`... as sprites` with the reason.
+`... as sprites` with the reason; and whether the simulated air runs (see
+[The simulated air](The-simulated-air#where-it-runs)).
 
-**The grids are made in C** where the mod's library can be used: on a Mac (see [Installing](Installing); the library is
-built for Intel processors, which is what the game itself is built for, and Apple's own processors run
-both the same way). The mod loads one on Windows (`PluginData/vfxgrid.dll`) and on Linux (`vfxgrid.so`)
-as well. On Windows `./build.sh` makes the DLL with Microsoft's own C compiler where Visual Studio or its
+**The grids are made in C** where the mod's library can be used. The download carries the one for Windows
+(`PluginData/vfxgrid.dll`). The mod loads one on a Mac too (`vfxgrid.dylib`, in a copy that has it: see
+[Installing](Installing); the library is built for Intel processors, which is what the game itself is built for, and
+Apple's own processors run both the same way) and on Linux (`vfxgrid.so`). On Windows `./build.sh` makes the DLL with Microsoft's own C compiler where Visual Studio or its
 Build Tools are there; one made so was run in the game on 2026-10-09 and made the same grids as the C# to
 the last place (`NativeCheck`, see [What was tested](What-was-tested)). On a Mac `OTHERS=1 ./build.sh`
 makes both where it finds a compiler that can (Zig, or MinGW for Windows alone). The Windows one made so with
@@ -123,8 +132,9 @@ followed back into the grid, where how much smoke lies between each cell and the
 what the smoke's own light is worked out from). The place is darkened by as much of the sunlight as that smoke
 takes, and never past seven tenths, since the light of the open sky is still there. A face turned from the sun
 is left as it is. Drawn after everything solid and before anything see-through, so the smoke does not darken
-itself. One more small shader (`tools/shaderpack/shadow.glsl`), OpenGL only like the rest; `shadows = false` in
-the settings switches it off.
+itself. One more small shader (`tools/shaderpack/shadow.glsl`), packed for OpenGL and built for Direct3D like the
+rest (`shaders-windows.bundle`); `shadows = false` in the settings switches it off. The simulated air throws its own
+shadow, whatever `shadows` says.
 
 **Lamps** (0.5.0). At night smoke is lit by the lamps round about as well as by its own fire: the four of the
 scene's lamps that light a patch most, each falling off much as the game's own lamps' light does. See

@@ -1,5 +1,9 @@
 # Real fire, and how the mod draws it
 
+(How the mod draws fire, on this page, is the particle engine's way. From 0.13.0, where the game draws with Direct3D 11,
+a blast's fire is worked out as moving air instead: see [The simulated air](The-simulated-air). Engine Flames' flames
+and a craft's glow are still the particle engine's. What it says of real flames holds for both.)
+
 Written for 0.5.0 (2026-10-10), after the user said of the explosions' fire: "it's kind of just like a warm orange glow.
 It's not actual fire. Also, where the fire and smoke originate from isn't perfectly on the ground if it's on the ground.
 Also, if it's attached to the rocket, it's just above the rocket. It's not actually on the rocket." What real fuel fires

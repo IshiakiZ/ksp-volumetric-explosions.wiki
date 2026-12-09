@@ -5,6 +5,56 @@ burning at a place, and the air makes its smoke and its flame as it makes a blas
 air, the same grid, the same lit volume. It was made for mods that draw the smoke and the flames of rocket
 engines; without such a mod nothing here does anything, and explosions are as they were.
 
+From 0.13.0, where the simulated air runs ([The simulated air](The-simulated-air)), an engine's smoke is said
+another way, nozzle by nozzle by what flows through it, and much of what this page says of patches and grids is the
+particle engine's: see the next section. Where the air does not run, all of it holds as before.
+
+## The simulated air (Level 8, 0.13.0)
+
+`Sources.Level` is 8 from 0.13.0. `Sources.Simulated` says whether the simulated air is running. While it is, a rocket
+engine's smoke is said to `Flowing`, once a frame for each nozzle, by what goes through it; the air works out the smoke
+itself (how much, what the pad's water makes of it, how it rolls out and rises), and the launch cloud and the trail
+with it. Said to `Burning` instead, an engine's smoke is laid as particles, as before.
+
+```csharp
+void Asked()
+{
+    if (VolumetricExplosions.Sources.Simulated)
+    {
+        var n = new VolumetricExplosions.Nozzle
+        {
+            rim = mouth,               // the middle of the nozzle's mouth, in the scene's axes
+            along = jet,               // which way the jet goes
+            going = ship.srf_velocity, // how the nozzle is moving over the ground, m/s
+            flow = kgPerSecond,        // kilograms a second through it now; 0: not running, but it may be lit
+            speed = isp * 9.80665f,    // how fast its exhaust leaves, m/s
+            fuel = 0,                  // 0 kerosene, 1 solid propellant, 2 monopropellant, 4 hydrogen, 5 methane, 6 the fuels that keep
+            smoke = 1f,                // how much smoke, against what that fuel makes: 1 as it is
+            flown = true,              // it is on the craft being flown: the air's windows go with that one
+        };
+        bool taken = VolumetricExplosions.Sources.Flowing(n);   // true where there is air to hold smoke
+    }
+}
+```
+
+A nozzle of the craft being flown can be said with `flow` at nought while it stands on the ground, so that the air
+about it is ready when it lights. Three more are set, not asked: `Sources.PadWater` (water is poured under a rocket
+lifting off a pad, and the air boils it into the launch cloud's steam), `Sources.Steam` (how much water, against the
+usual: 0 to 3) and `Sources.Hangs` (how long the air keeps smoke that nothing feeds any more, against the usual two
+minutes: 0.3 to 3). `Sources.Ready` is true while the air runs whatever the volume setting.
+
+What else goes to the air while it runs:
+
+* `Sources.Burning` with `kind` `Burning`, `Dust` or `Spray` is made by the air where one of its windows holds the
+  place, and by the particles elsewhere. An `Engine`, `Unset`, `Plasma`, `Thermal` or `Screen` source is the particles'.
+* `Trails.Smoking` is laid into the air where a window holds the place, and nowhere else: there is no laying into
+  particles while the air runs.
+* An engine's flame said to `Burning` (`fire` and `rides`) is still the particle engine's. While one is drawn, the air
+  draws no flame core or engine light of its own for that engine.
+
+Rocket Smoke 0.6.0 says its nozzles so. A mod built for an older Level keeps working, with its engines' smoke as
+particles; ask for `Level` inside a method of its own and catch the error, as for the older Levels.
+
 ## Saying what burns
 
 ```csharp
@@ -183,8 +233,8 @@ does:
   the frames: at 48 a frame whatever its length, a small engine at 20 frames a second and 1 km/s laid a puff a metre
   for puffs no wider, a row of beads.)
 * **One patch takes three and a half seconds of flight**, and then the next is begun: a grid has the same
-  number of cells however long the trail in it. When there is no room for one more (nine patches in all,
-  explosions' among them), the far end of the trail is let thin away.
+  number of cells however long the trail in it. When there is no room for one more (`patches` in the settings, 12 as
+  installed, explosions' among them; nine until 0.10.0), the far end of the trail is let thin away.
 * **The grid of a trail is turned to lie along it.** A grid's box lies east, up and north, which suits a
   cloud. A trail climbing at an angle would cross it cornerwise, in cells metres across: so the grid of a
   patch that a fast engine begins is turned, once, to lie along the way the engine is going, and its cells

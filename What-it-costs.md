@@ -1,5 +1,68 @@
 # What it costs
 
+## With the simulated air (0.13.0)
+
+The release build, on the PC the air was made on (Windows 11, Direct3D 11, an NVIDIA RTX 4080 SUPER, 1280 x 720), flown
+unfilmed on 2026-12-06 with each level set for the flight (`auto` takes `high` on this card). Frames a second: average /
+middle / the slowest one per cent, with the test's still pictures left out. The last column is the same flight with
+`simulated_air = false`: the particles, as 0.12.0 drew everything.
+
+| What | `lowest` | `low` | `medium` | `high` | particles |
+| --- | --- | --- | --- | --- | --- |
+| A Kerbal X's launch, its first 100 s | 128 / 159 / 61 | 109 / 116 / 49 | 74 / 80 / 24 | 39 to 45 / 39 to 47 / 13 to 16 | 115 / 132 / 27 |
+| A Kerbal X blown up on its pad, the 40 s after | 105 / 149 / 31 | 96 / 114 / 29 | 80 / 89 / 22 | 45 / 47 / 12 | 74 / 82 / 24 |
+| A 1.5 kiloton nuclear ground burst 3 km off, its first two minutes | 189 / 213 / 101 | 171 / 189 / 96 | 157 / 175 / 78 | 130 / 135 / 73 | 174 / 192 / 85 |
+| Three of BD Armory's missiles fired, 22 s | 132 / 154 / 46 | 134 / 159 / 55 | 125 / 149 / 56 | 122 / 132 / 48 | 111 / 110 / 38 |
+
+* The launch is a heavy one: the test stages the Kerbal X twice 0.6 s apart, so its outer boosters drop while they burn
+  and fall back by the pad 14 to 20 s after ignition, and their two or three blasts and their smoke stay in view. With
+  no smoke at all (the air switched off) the same launch runs at 152 / 172 / 72. At `high` three flights of it ran at 45,
+  41 and 39: the boosters come down differently each time, and the 45 was the one whose boosters made a single blast of
+  1.4 t where the other two made two of 3 to 4 t (the 41 was the build that ships, in a game's first flight).
+* The longest single frames: the blow-up's blast itself, 200 to 260 ms at every level and with the particles alike (the
+  game's explosion and its parts breaking); after it 82 to 151 ms at `high` and 46 to 91 ms below it. A launch at
+  `high`, 91 to 148 ms; the burst and the missiles, 18 to 65 ms.
+* Graphics memory: a window is the same number of cells at every size, about 15 MB at `lowest`, 32 at `low`, 100 at
+  `medium` and 210 at `high`. A launch's first 100 s took up to 0.37 GB more at `lowest`, 0.54 at `low`, 1.7 at
+  `medium` and 3.7 at `high` (the particles 0.7 GB); a blow-up, a burst or the missiles 0.05 to 0.8 GB.
+* On a slower card: each level flown on the slowest card `auto` gives it to (this card made slower by drawing every
+  pass of the air several times over; the game's own picture was not slowed), the same launch's first minute ran at 30
+  frames a second at `low` (a card 10 times slower) and 36 at `medium` (4 times slower), the burst at 72 and 86, and
+  BD Armory's fire, missiles and smoke screen at `low` at 226, 152 and 265. No real slower card or laptop has run it.
+* The same launch's first 25 s with a BD Armory fire lit on its big tank at 2 s, at `high`: 44 / 46 / 14 (a development
+  build: 46 / 49 / 14; the two alike until the boosters came down at 20 s, which they did harder in the release's flight).
+* Not measured: any size but 1280 x 720, and any other card.
+
+What the development builds measured, on the PC the air was made on (Windows 11, Direct3D 11, an NVIDIA RTX 4080
+SUPER, 1280 x 720, `high`, unfilmed), from 2026-12-05 to 2026-12-06. They were taken while the air was still being
+changed and are not the release's. Frames a second: average / middle / the slowest one per cent where all three were
+noted, with the test's still pictures left out.
+
+| What | Frames a second |
+| --- | --- |
+| The game alone | about 230 to 310 |
+| A Kerbal X's launch, its first 95 to 100 s (four flights) | 32 to 43 / 34 to 45 / 9 to 14 |
+| A launch with the release's settings (2026-12-06) | 53 |
+| A BD Armory fire on a Kerbal X's big tank as it leaves the pad | 46 / 49 / 14 |
+| A Dynawing's climb from the pad to 136 km (215 s) | 112 / 133 / 36 |
+| BD Armory's missiles (about 50 flights) | 86 to 157 on average |
+| A 1.5 kiloton nuclear ground burst | 147 to 255 on average |
+| BD Armory's smoke screens | 239 to 258 on average |
+| BD Armory's fires on parts (about 18 flights) | 200 to 300 on average |
+
+The lower levels were flown on the same card made slower by drawing every pass several times over (a Dynawing's
+launch, its first 44 s, 2026-12-05): `lowest` on a card 30 times slower 33 / 37 / 8, `low` on one 10 times slower
+35 / 40 / 9, `medium` on one 4 times slower 47 / 50 / 14, and `high` on this card 58 / 62 / 18.
+
+What costs the most is the graphics card's work: at `high` a launch steps five to seven windows a frame, and a step
+costs about the same whatever the size of a window's cells. A launch's first minute has short stutters, in the frames
+where windows are made, merged or let go. The first flight of a game can be slower than the next: in tests the smoke's
+picture took a tenth to a sixth longer, for a reason not yet known.
+
+## The particle engine
+
+The rest of this page is the particle engine's, which makes everything where the air does not run, each measure dated.
+
 Measured on an Apple M5 Pro at 1280 x 720 on 2026-10-07, with Scatterer, EVE, TUFX and Waterfall installed
 (they alone took the game from about 115 frames a second to about 79), with a 4-tonne fuel fire (8,000 to
 12,000 particles) 30 m from the ship and the camera 70 m from the ship, so that the smoke fills half the
