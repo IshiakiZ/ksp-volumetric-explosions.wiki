@@ -109,7 +109,7 @@ the last section, [With the simulated air](#with-the-simulated-air-0130).
 
 * It runs on Direct3D 11 only. On OpenGL (a Mac, Linux, `-force-glcore`), on Direct3D 12 or Vulkan, and on a card too
   slow for it, the particles make everything (on Vulkan they are drawn as sprites, not as a volume). See [The simulated air](The-simulated-air#where-it-runs).
-* It has been run on one graphics card only (an NVIDIA RTX 4080 SUPER at 1280 x 720), never on a laptop or another
+* It has been run on one graphics card only (an NVIDIA RTX 4080 SUPER, at 1280 x 720 to 2560 x 1440), never on a laptop or another
   card. The lower levels' limits were set on that card made slower by drawing every pass several times over, and the
   release was flown on it at every level and on it made slower: launches, crashes, a nuclear ground burst and BD
   Armory's fires, missiles and smoke screens. BD Armory's guns and hits were flown at `high` only.

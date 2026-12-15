@@ -31,7 +31,7 @@ middle / the slowest one per cent, with the test's still pictures left out. The 
   BD Armory's fire, missiles and smoke screen at `low` at 226, 152 and 265. No real slower card or laptop has run it.
 * The same launch's first 25 s with a BD Armory fire lit on its big tank at 2 s, at `high`: 44 / 46 / 14 (a development
   build: 46 / 49 / 14; the two alike until the boosters came down at 20 s, which they did harder in the release's flight).
-* Not measured: any size but 1280 x 720, and any other card.
+* Not measured then: any size but 1280 x 720 (since 0.14.2: [on larger screens](#on-larger-screens-0142)), and any other card.
 
 What the development builds measured, on the PC the air was made on (Windows 11, Direct3D 11, an NVIDIA RTX 4080
 SUPER, 1280 x 720, `high`, unfilmed), from 2026-12-05 to 2026-12-06. They were taken while the air was still being
@@ -58,6 +58,30 @@ What costs the most is the graphics card's work: at `high` a launch steps five t
 costs about the same whatever the size of a window's cells. A launch's first minute has short stutters, in the frames
 where windows are made, merged or let go. The first flight of a game can be slower than the next: in tests the smoke's
 picture took a tenth to a sixth longer, for a reason not yet known.
+
+## On larger screens (0.14.2)
+
+The same launch (a Kerbal X's first 100 s, the test's two stagings 0.6 s apart) flown on 2026-12-14 with Volumetric
+Explosions 0.14.2 on the same card, at three sizes of the game's window one after another, unfilmed, each level set for
+the flight, with the mod switched off (`enabled = false`: the game's own flames and smoke) as the floor. Frames a second:
+average / middle / the slowest one per cent, with the test's still pictures left out (the research folder's session
+395).
+
+| Window | `high` | `medium` | `low` | mod off |
+| --- | --- | --- | --- | --- |
+| 1280 x 720 | 34 / 34 / 10 | | | 122 / 135 / 60 |
+| 1920 x 1080 | 36 / 37 / 14 | 62 / 64 / 25 | 80 / 76 / 37 | 157 / 182 / 75 |
+| 2560 x 1440 | 34 / 35 / 10 | 63 / 65 / 25 | 92 / 92 / 45 | 118 / 133 / 62 |
+
+* The air costs about as much at each size. Most of its cost is in working the air out, cell by cell, and a window has
+  the same cells whatever the screen; only its picture is drawn per pixel, and that at half size whenever the game runs
+  under 50 frames a second (`sharp_when_fast`): at `high` all through the climb, at `medium` while the boosters' smoke
+  stands (50 s), at full size by 100 s.
+* The PC was busier that day than for the table above: with the mod off the launch ran at 118 to 157 where 152 before,
+  and at `high` at 34 to 36 where 39 to 45. Read each row against its own floor, not against the other table.
+* Graphics memory does not grow with the screen beyond the picture's few buffers: the windows are the same cells at every
+  size. (The card held 11.9 to 15.6 GB before each flight that day, the game and the other programs open, so the
+  flights' own figures are not given here.)
 
 ## The particle engine
 
