@@ -64,8 +64,7 @@ picture took a tenth to a sixth longer, for a reason not yet known.
 The same launch (a Kerbal X's first 100 s, the test's two stagings 0.6 s apart) flown on 2026-12-14 with Volumetric
 Explosions 0.14.2 on the same card, at three sizes of the game's window one after another, unfilmed, each level set for
 the flight, with the mod switched off (`enabled = false`: the game's own flames and smoke) as the floor. Frames a second:
-average / middle / the slowest one per cent, with the test's still pictures left out (the research folder's session
-395).
+average / middle / the slowest one per cent, with the test's still pictures left out.
 
 | Window | `high` | `medium` | `low` | mod off |
 | --- | --- | --- | --- | --- |
