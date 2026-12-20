@@ -74,6 +74,9 @@ Where it runs, and where there is air for it to work in (1 kPa or more: up to ab
   blast with 2 kg or more in it that burns. A rocket that falls on its pad burns as one fire under rolling black smoke;
   a pool of fuel burns by its mass and lies on its ground. The particles then lay no fire, smoke or dust of that blast:
   never the two side by side.
+* **A craft blown up while moving:** its fireball goes on the way the craft was going, slowing as it takes the air
+  with it, and sheds its smoke behind it while the pieces fly on: a craft blown up at 300 m/s throws its cloud some
+  150 m along its way in 15 s.
 * **Dust:** the dust of a blow on the ground with nothing burning, at `medium` and `high`. A building coming down is a
   piston: its air is driven out along the ground round its foot, and its dust is laid by weight, falling faster the
   heavier it is.
